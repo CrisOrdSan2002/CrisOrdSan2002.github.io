@@ -28,6 +28,10 @@
       --text-main: #5e4b4e;
       --text-muted: #8a7578;
       --white: #ffffff;
+
+      /* Tramas semitransparentes sutiles (SVG data URI) */
+      --pattern-cream: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23b97583' fill-opacity='0.06'%3E%3Ccircle cx='3' cy='3' r='1'/%3E%3Ccircle cx='15' cy='15' r='1'/%3E%3Cpath d='M12 5l.6 1.8L14.5 7l-1.9.2L12 9l-.6-1.8L9.5 7l1.9-.2z'/%3E%3C/g%3E%3C/svg%3E");
+      --pattern-rose: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.11' stroke-width='0.8'%3E%3Cpath d='M0 16L16 0M16 32L32 16M0 32L32 0'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23ffffff' fill-opacity='0.08' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     * {
@@ -43,6 +47,7 @@
     body {
       font-family: 'Montserrat', sans-serif;
       background-color: #efe9e4;
+      background-image: var(--pattern-cream);
       color: var(--text-main);
       display: flex;
       justify-content: center;
@@ -55,6 +60,7 @@
       width: 100%;
       max-width: 440px;
       background-color: var(--cream-bg);
+      background-image: var(--pattern-cream);
       box-shadow: 0 15px 45px rgba(94, 75, 78, 0.14);
       position: relative;
       overflow: hidden;
@@ -105,6 +111,101 @@
       font-family: 'Cormorant Garamond', serif;
     }
 
+    /* ==================== FLORES PNG DE DETALLE ==================== */
+    .flower-decor {
+      position: absolute;
+      pointer-events: none;
+      object-fit: contain;
+      z-index: 3;
+    }
+
+    .fd-card-tl {
+      top: -34px;
+      left: -32px;
+      width: 132px;
+      opacity: 0.96;
+      transform: rotate(-10deg);
+    }
+
+    .fd-card-tr {
+      top: -28px;
+      right: -34px;
+      width: 126px;
+      opacity: 0.95;
+      transform: rotate(12deg);
+    }
+
+    .fd-card-bl {
+      bottom: -32px;
+      left: -28px;
+      width: 136px;
+      opacity: 0.94;
+    }
+
+    .fd-card-br {
+      bottom: -30px;
+      right: -28px;
+      width: 130px;
+      opacity: 0.94;
+      transform: scaleX(-1);
+    }
+
+    .fd-loc-left {
+      top: 14px;
+      left: -34px;
+      width: 122px;
+      opacity: 0.9;
+    }
+
+    .fd-loc-right {
+      bottom: 20px;
+      right: -34px;
+      width: 126px;
+      opacity: 0.9;
+    }
+
+    .fd-dress-tl {
+      top: 6px;
+      left: -26px;
+      width: 112px;
+      opacity: 0.92;
+    }
+
+    .fd-dress-br {
+      bottom: 4px;
+      right: -26px;
+      width: 116px;
+      opacity: 0.92;
+    }
+
+    .fd-gift-top {
+      top: -48px;
+      right: -26px;
+      width: 134px;
+      opacity: 0.96;
+    }
+
+    .fd-gift-bottom {
+      bottom: -32px;
+      left: -26px;
+      width: 132px;
+      opacity: 0.95;
+    }
+
+    .fd-rsvp-left {
+      top: -18px;
+      left: -30px;
+      width: 120px;
+      opacity: 0.9;
+    }
+
+    .fd-rsvp-right {
+      bottom: 8px;
+      right: -30px;
+      width: 124px;
+      opacity: 0.9;
+    }
+
     /* ==================== PANTALLA 1: SOBRE INTERACTIVO ==================== */
     .envelope-screen {
       min-height: 100vh;
@@ -114,7 +215,9 @@
       align-items: center;
       justify-content: space-between;
       text-align: center;
-      background: radial-gradient(circle at top, #ffffff 0%, var(--cream-bg) 75%);
+      background:
+        var(--pattern-cream),
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.9) 0%, rgba(250, 247, 244, 0.85) 75%);
       position: relative;
       transition: opacity 0.6s ease;
     }
@@ -371,11 +474,17 @@
       display: block;
     }
 
+    .foto-3 {
+      transform: translateY(0px);
+      height: 470px;
+    }
+
     /* Bloque de versículo / agradecimiento + Tarjeta principal */
     .blessing-section {
-      padding: 36px 24px 48px;
+      padding: 36px 24px 54px;
       text-align: center;
       background-color: var(--cream-bg);
+      background-image: var(--pattern-cream);
       position: relative;
     }
 
@@ -389,8 +498,9 @@
     }
 
     .formal-card {
-      background: var(--white);
-      padding: 42px 22px 36px;
+      background-color: var(--white);
+      background-image: var(--pattern-cream);
+      padding: 42px 22px 38px;
       border-radius: 4px;
       box-shadow: 0 12px 32px rgba(94, 75, 78, 0.1);
       position: relative;
@@ -474,10 +584,12 @@
 
     /* ==================== SECCIÓN ROSA: SAVE THE DATE & CONTADOR ==================== */
     .rose-band {
-      background: linear-gradient(180deg, #dc9ca8 0%, #d48e9b 100%);
+      background-color: #d997a4;
+      background-image: var(--pattern-rose), linear-gradient(180deg, rgba(220, 156, 168, 0.92) 0%, rgba(212, 142, 155, 0.94) 100%);
       color: var(--white);
       padding: 42px 20px;
       text-align: center;
+      position: relative;
     }
 
     .save-the-date-title {
@@ -521,13 +633,17 @@
     /* ==================== SECCIÓN UBICACIONES (MISA Y CELEBRACIÓN) ==================== */
     .locations-band {
       background-color: var(--rose-primary);
+      background-image: var(--pattern-rose);
       color: var(--white);
       padding: 46px 26px 52px;
       text-align: center;
+      position: relative;
     }
 
     .loc-block {
       margin-bottom: 42px;
+      position: relative;
+      z-index: 2;
     }
 
     .loc-block:last-child {
@@ -553,7 +669,7 @@
 
     .loc-time {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       padding: 4px 14px;
       border-radius: 20px;
       font-size: 0.82rem;
@@ -609,6 +725,8 @@
       padding: 48px 24px;
       text-align: center;
       background-color: var(--cream-bg);
+      background-image: var(--pattern-cream);
+      position: relative;
     }
 
     .dress-icons {
@@ -638,14 +756,17 @@
     /* ==================== MESA DE REGALOS LIVERPOOL ==================== */
     .gifts-band {
       background-color: var(--rose-primary);
+      background-image: var(--pattern-rose);
       padding: 54px 22px 46px;
       text-align: center;
+      position: relative;
     }
 
     .gift-card {
-      background: var(--white);
+      background-color: var(--white);
+      background-image: var(--pattern-cream);
       color: var(--text-main);
-      padding: 40px 24px 32px;
+      padding: 40px 24px 34px;
       border-radius: 4px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
       position: relative;
@@ -667,7 +788,7 @@
     }
 
     .liverpool-box {
-      background: var(--rose-light);
+      background: rgba(246, 230, 233, 0.78);
       border: 1px dashed var(--rose-primary);
       border-radius: 8px;
       padding: 16px 14px;
@@ -712,13 +833,14 @@
     /* ==================== CITA BÍBLICA + FOTO ==================== */
     .quote-photo-wrapper {
       position: relative;
-      background: var(--white);
+      background-color: var(--white);
+      background-image: var(--pattern-cream);
     }
 
     .quote-overlay {
-      padding: 26px 26px 34px;
+      padding: 28px 26px 36px;
       text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, var(--cream-bg) 100%);
+      background-image: var(--pattern-cream), linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(250, 247, 244, 0.92) 100%);
     }
 
     .bible-quote {
@@ -741,7 +863,8 @@
     .rsvp-section {
       padding: 50px 26px 60px;
       text-align: center;
-      background: radial-gradient(circle at center, #ffffff 0%, #f8eff1 100%);
+      background-color: #f8eff1;
+      background-image: var(--pattern-cream), radial-gradient(circle at center, rgba(255, 255, 255, 0.85) 0%, rgba(248, 239, 241, 0.85) 100%);
       position: relative;
     }
 
@@ -859,7 +982,7 @@
   <!-- ==================== AUDIO DE FONDO ==================== -->
   <!-- Reemplaza "cancion.mp3" con la ruta o enlace directo a tu archivo de música -->
   <audio id="bgMusic" loop preload="auto">
-    <source src="cancion.mp3" type="audio/mpeg" />
+    <source src="youll-be-in-my-heart.mp3" type="audio/mpeg" />
   </audio>
 
   <button class="music-btn" id="musicToggle" title="Reproducir / Pausar música" aria-label="Música">
@@ -947,6 +1070,11 @@
         </p>
 
         <div class="formal-card">
+          <img class="flower-decor fd-card-tl" src="https://i.postimg.cc/mgtJbWZ3/vecteezy-watercolor-floral-botanical-13182190.png" alt="" />
+          <img class="flower-decor fd-card-tr" src="https://i.postimg.cc/FH789XFj/vecteezy-ai-generated-serene-mimosa-spring-flowers-in-watercolor-41303004.png" alt="" />
+          <img class="flower-decor fd-card-bl" src="https://i.postimg.cc/4xqMy2n0/vecteezy-vintage-water-color-flower-element-22727308.png" alt="" />
+          <img class="flower-decor fd-card-br" src="https://i.postimg.cc/GmVNtg9G/vecteezy-watercolor-flower-and-leaves-on-a-transparent-background-48078012.png" alt="" />
+
           <div class="formal-seal">✿</div>
           <p class="card-kicker">Acompáñanos a ser parte del</p>
           <h2 class="card-bautizo font-script">Bautizo</h2>
@@ -1003,6 +1131,9 @@
 
       <!-- Ubicaciones: Ceremonia Religiosa y Recepción -->
       <section class="locations-band">
+        <img class="flower-decor fd-loc-left" src="https://i.postimg.cc/tCr8Q4bC/89789-hyacinth-plant-des-fleurs-illustration-belles-flower.png" alt="" />
+        <img class="flower-decor fd-loc-right" src="https://i.postimg.cc/RZNyMxCv/vecteezy-chrysanthemum-flower-on-transparent-background-47826940.png" alt="" />
+
         <!-- Ceremonia -->
         <div class="loc-block">
           <svg class="loc-icon" viewBox="0 0 64 64">
@@ -1044,10 +1175,13 @@
       </section>
 
       <!-- Foto 3 -->
-      <img class="photo-banner" src="https://i.postimg.cc/RZ8cqB08/Foto-3-1.png" alt="Anyha Regina sonrisa" />
+      <img class="photo-banner foto-3" src="https://i.postimg.cc/RZ8cqB08/Foto-3-1.png" alt="Anyha Regina sonrisa" />
 
       <!-- Código de Vestimenta -->
       <section class="dresscode-section">
+        <img class="flower-decor fd-dress-tl" src="https://i.postimg.cc/Pr60s5Ht/Drawing-Of-Flowers-PNG-Image.png" alt="" />
+        <img class="flower-decor fd-dress-br" src="https://i.postimg.cc/Bnkyb7th/vecteezy-a-captivating-close-up-of-a-pink-dahlia-in-full-bloom-with-57286068.png" alt="" />
+
         <div class="dress-icons">
           <!-- Vestido -->
           <svg width="34" height="54" viewBox="0 0 36 58" fill="currentColor">
@@ -1059,7 +1193,7 @@
           </svg>
         </div>
         <h3 class="section-heading-caps">Código de Vestimenta</h3>
-        <p class="dress-type">Semi Formal</p>
+        <p class="dress-type">Libre Elección</p>
       </section>
 
       <!-- Foto 4 -->
@@ -1068,6 +1202,9 @@
       <!-- Mesa de Regalos Liverpool -->
       <section class="gifts-band">
         <div class="gift-card">
+          <img class="flower-decor fd-gift-top" src="https://i.postimg.cc/FH8qzC10/vecteezy-watercolor-bouquet-flower-watercolor-cup-design-flower-44777972.png" alt="" />
+          <img class="flower-decor fd-gift-bottom" src="https://i.postimg.cc/GhM6wmR3/122bbc70304973-5b9f91acd5484.webp" alt="" />
+
           <div class="formal-seal">✿</div>
           <h3 class="gift-title">Nuestro mejor regalo</h3>
           <p class="gift-text">
@@ -1085,7 +1222,8 @@
       </section>
 
       <!-- Cita Bíblica -->
-      <section class="quote-photo-wrapper">
+      
+      <!--<section class="quote-photo-wrapper">
         <div class="quote-overlay">
           <p class="bible-quote">
             “Todos tus hijos serán enseñados por Jehová, y grande será la paz de tus hijos.”
@@ -1093,9 +1231,13 @@
           <p class="bible-ref">Isaías 54:13</p>
         </div>
       </section>
+      -->
 
       <!-- Confirmación de Asistencia -->
       <section class="rsvp-section">
+        <img class="flower-decor fd-rsvp-left" src="https://i.postimg.cc/mgtJbWZ3/vecteezy-watercolor-floral-botanical-13182190.png" alt="" />
+        <img class="flower-decor fd-rsvp-right" src="https://i.postimg.cc/GmVNtg9G/vecteezy-watercolor-flower-and-leaves-on-a-transparent-background-48078012.png" alt="" />
+
         <h3 class="rsvp-title">¡CONFIRMA TU ASISTENCIA!</h3>
         <p class="rsvp-desc">
           Tu presencia significa mucho para nosotros, y sería un verdadero regalo contar contigo. Agradecemos nos confirmes.
@@ -1235,9 +1377,9 @@
         return;
       }
       // Si deseas que abra WhatsApp directamente, reemplaza 5217820000000 por tu número:
-      // const phone = '5217820000000';
-      // const msg = encodeURIComponent(`Hola, soy ${name}. Confirmo para el Bautizo de Anyha Regina: ${count}.`);
-      // window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+       const phone = '5217820000000';
+       const msg = encodeURIComponent(`Hola, soy ${name}. Confirmo para el Bautizo de Anyha Regina: ${count}.`);
+       window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
 
       alert(`¡Gracias, ${name}! Tu respuesta (${count}) ha quedado registrada.`);
       rsvpModal.classList.remove('active');
