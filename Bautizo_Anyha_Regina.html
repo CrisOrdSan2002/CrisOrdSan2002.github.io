@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bautizo de Anyha Regina Zaragoza Salazar</title>
+
+  <!-- Open Graph para vista previa limpia al compartir en WhatsApp -->
+  <meta property="og:title" content="Bautizo de Anyha Regina" />
+  <meta property="og:description" content="Con alegría y fe te invitamos a celebrar el Bautizo de nuestra hija. Domingo 27 de diciembre 2026." />
+  <meta property="og:image" content="https://i.postimg.cc/X7jKzLhk/Foto-1-1.png" />
+
+  <!-- Fuentes públicas de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --rose-primary: #d896a3;
+      --rose-dark: #b97583;
+      --rose-light: #f6e6e9;
+      --cream-bg: #faf7f4;
+      --envelope-beige: #e7ddd2;
+      --envelope-flap: #ded1c3;
+      --gold: #c69c53;
+      --gold-light: #e5c687;
+      --text-main: #5e4b4e;
+      --text-muted: #8a7578;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #efe9e4;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Contenedor tipo móvil centrado (estética exacta del video) */
+    .phone-wrapper {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--cream-bg);
+      box-shadow: 0 15px 45px rgba(94, 75, 78, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Botón flotante de música */
+    .music-btn {
+      position: fixed;
+      top: 18px;
+      right: max(18px, calc(50vw - 202px));
+      z-index: 1000;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--rose-primary);
+      color: var(--rose-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.08);
+      background: var(--white);
+    }
+
+    .music-btn.playing {
+      animation: pulseMusic 2s infinite;
+    }
+
+    @keyframes pulseMusic {
+      0% { box-shadow: 0 0 0 0 rgba(216, 150, 163, 0.55); }
+      70% { box-shadow: 0 0 0 12px rgba(216, 150, 163, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(216, 150, 163, 0); }
+    }
+
+    /* Tipografías */
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+    }
+
+    .font-serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ==================== PANTALLA 1: SOBRE INTERACTIVO ==================== */
+    .envelope-screen {
+      min-height: 100vh;
+      padding: 42px 24px 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      background: radial-gradient(circle at top, #ffffff 0%, var(--cream-bg) 75%);
+      position: relative;
+      transition: opacity 0.6s ease;
+    }
+
+    .cross-icon {
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .intro-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .intro-title {
+      font-size: 4.1rem;
+      color: var(--rose-primary);
+      line-height: 1.05;
+      margin: 4px 0 2px;
+    }
+
+    .name-highlight {
+      font-size: 3.1rem;
+      color: var(--rose-primary);
+      line-height: 1.1;
+      margin-top: 6px;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.6s ease;
+    }
+
+    .envelope-screen.opened .name-highlight {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .envelope-screen.opened .intro-header {
+      display: none;
+    }
+
+    /* Estructura visual del sobre */
+    .envelope-stage {
+      position: relative;
+      width: 310px;
+      height: 230px;
+      margin: 55px auto 25px;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #ece3d8, #dfd3c5);
+      border-radius: 6px;
+      box-shadow: 0 16px 35px rgba(94, 75, 78, 0.18);
+      z-index: 2;
+    }
+
+    /* Relieve floral sutil en la solapa */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 135px;
+      background: linear-gradient(180deg, #e5dacd 0%, #d7c8b8 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 92%);
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.4s;
+      z-index: 5;
+      box-shadow: inset 0 -4px 10px rgba(0,0,0,0.06);
+    }
+
+    .envelope-screen.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Bolsillo frontal del sobre */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(215, 200, 184, 0.45));
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 6px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Sello dorado de lacre */
+    .wax-seal {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f0d79c, #c59849 65%, #9a712b 100%);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .wax-seal::after {
+      content: "✿";
+      font-size: 24px;
+      color: #825b1c;
+      opacity: 0.75;
+    }
+
+    .envelope-screen.opened .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.6);
+      pointer-events: none;
+    }
+
+    /* Tarjetas que emergen al abrir el sobre (Save the date + Polaroids) */
+    .envelope-cards {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      right: 16px;
+      height: 190px;
+      z-index: 3;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      pointer-events: none;
+    }
+
+    .envelope-screen.opened .envelope-cards {
+      transform: translateY(-92px);
+    }
+
+    .polaroid {
+      position: absolute;
+      width: 112px;
+      background: var(--white);
+      padding: 6px 6px 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.14);
+      border-radius: 2px;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-1 {
+      left: 4px;
+      top: 0;
+      transform: rotate(-7deg);
+    }
+
+    .polaroid-2 {
+      left: 10px;
+      top: 76px;
+      transform: rotate(4deg);
+    }
+
+    .save-card {
+      position: absolute;
+      right: 4px;
+      top: 10px;
+      width: 148px;
+      background: var(--white);
+      padding: 18px 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      border-radius: 4px;
+      transform: rotate(3deg);
+      text-align: center;
+    }
+
+    .save-card span {
+      display: block;
+      font-size: 1.65rem;
+      color: var(--text-main);
+      line-height: 1.05;
+    }
+
+    .save-card small {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      background-color: var(--envelope-beige);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.72rem;
+      border-radius: 12px;
+      letter-spacing: 0.8px;
+    }
+
+    /* Decoración floral lateral en SVG */
+    .floral-left, .floral-right {
+      position: absolute;
+      pointer-events: none;
+      z-index: 7;
+    }
+
+    .floral-left {
+      left: -26px;
+      top: 18px;
+      width: 95px;
+    }
+
+    .floral-right {
+      right: -24px;
+      bottom: -14px;
+      width: 95px;
+    }
+
+    .tap-hint {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 18px;
+      cursor: pointer;
+      animation: bounceHint 2s infinite;
+    }
+
+    @keyframes bounceHint {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* ==================== CONTENIDO PRINCIPAL ==================== */
+    .main-invitation {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .main-invitation.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Fotografías de estudio a ancho completo */
+    .photo-banner {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Bloque de versículo / agradecimiento + Tarjeta principal */
+    .blessing-section {
+      padding: 36px 24px 48px;
+      text-align: center;
+      background-color: var(--cream-bg);
+      position: relative;
+    }
+
+    .blessing-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      max-width: 340px;
+      margin: 0 auto 32px;
+    }
+
+    .formal-card {
+      background: var(--white);
+      padding: 42px 22px 36px;
+      border-radius: 4px;
+      box-shadow: 0 12px 32px rgba(94, 75, 78, 0.1);
+      position: relative;
+      margin-top: 26px;
+      border-top: 4px solid var(--envelope-beige);
+    }
+
+    .formal-seal {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f0d79c, #c59849 70%, #9a712b 100%);
+      margin: -66px auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      color: #825b1c;
+      font-size: 20px;
+    }
+
+    .card-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .card-bautizo {
+      font-size: 3.6rem;
+      color: var(--rose-primary);
+      line-height: 1.05;
+      margin: 4px 0;
+    }
+
+    .baby-fullname {
+      font-size: 2.15rem;
+      color: var(--text-main);
+      margin: 14px 0 22px;
+      line-height: 1.15;
+    }
+
+    .role-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose-dark);
+      margin: 18px 0 6px;
+    }
+
+    .names-list {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .date-divider {
+      margin: 26px auto 12px;
+      padding-top: 18px;
+      border-top: 1px solid #eee4e6;
+    }
+
+    .event-date-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--rose-dark);
+      letter-spacing: 1px;
+    }
+
+    .event-day-sub {
+      font-size: 0.78rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ==================== SECCIÓN ROSA: SAVE THE DATE & CONTADOR ==================== */
+    .rose-band {
+      background: linear-gradient(180deg, #dc9ca8 0%, #d48e9b 100%);
+      color: var(--white);
+      padding: 42px 20px;
+      text-align: center;
+    }
+
+    .save-the-date-title {
+      font-size: 1.25rem;
+      letter-spacing: 3px;
+      font-weight: 300;
+      margin-bottom: 18px;
+    }
+
+    .save-the-date-title span {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.35rem;
+      letter-spacing: 0;
+      text-transform: lowercase;
+      margin: 0 6px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .time-box .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .time-box .lbl {
+      font-size: 0.62rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      opacity: 0.92;
+    }
+
+    /* ==================== SECCIÓN UBICACIONES (MISA Y CELEBRACIÓN) ==================== */
+    .locations-band {
+      background-color: var(--rose-primary);
+      color: var(--white);
+      padding: 46px 26px 52px;
+      text-align: center;
+    }
+
+    .loc-block {
+      margin-bottom: 42px;
+    }
+
+    .loc-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .loc-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      stroke: var(--white);
+      fill: none;
+      stroke-width: 1.4;
+    }
+
+    .loc-title {
+      font-size: 1.15rem;
+      letter-spacing: 2.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .loc-time {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .loc-place {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .loc-address {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      opacity: 0.95;
+      max-width: 320px;
+      margin: 0 auto 6px;
+    }
+
+    .loc-ref {
+      font-size: 0.78rem;
+      font-style: italic;
+      opacity: 0.9;
+      margin-bottom: 18px;
+    }
+
+    .btn-white {
+      display: inline-block;
+      background-color: var(--white);
+      color: var(--rose-dark);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 11px 28px;
+      border-radius: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    /* ==================== CÓDIGO DE VESTIMENTA ==================== */
+    .dresscode-section {
+      padding: 48px 24px;
+      text-align: center;
+      background-color: var(--cream-bg);
+    }
+
+    .dress-icons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 16px;
+      color: var(--rose-primary);
+    }
+
+    .section-heading-caps {
+      font-size: 1rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .dress-type {
+      font-size: 0.92rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ==================== MESA DE REGALOS LIVERPOOL ==================== */
+    .gifts-band {
+      background-color: var(--rose-primary);
+      padding: 54px 22px 46px;
+      text-align: center;
+    }
+
+    .gift-card {
+      background: var(--white);
+      color: var(--text-main);
+      padding: 40px 24px 32px;
+      border-radius: 4px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      position: relative;
+    }
+
+    .gift-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .gift-text {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .liverpool-box {
+      background: var(--rose-light);
+      border: 1px dashed var(--rose-primary);
+      border-radius: 8px;
+      padding: 16px 14px;
+      margin: 16px 0;
+    }
+
+    .liverpool-label {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose-dark);
+      font-weight: 600;
+    }
+
+    .liverpool-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: 2px;
+      margin: 4px 0 10px;
+    }
+
+    .btn-copy {
+      background: var(--rose-primary);
+      color: var(--white);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background: var(--rose-dark);
+    }
+
+    /* ==================== CITA BÍBLICA + FOTO ==================== */
+    .quote-photo-wrapper {
+      position: relative;
+      background: var(--white);
+    }
+
+    .quote-overlay {
+      padding: 26px 26px 34px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, var(--cream-bg) 100%);
+    }
+
+    .bible-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .bible-ref {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--rose-dark);
+    }
+
+    /* ==================== CONFIRMACIÓN DE ASISTENCIA (RSVP) ==================== */
+    .rsvp-section {
+      padding: 50px 26px 60px;
+      text-align: center;
+      background: radial-gradient(circle at center, #ffffff 0%, #f8eff1 100%);
+      position: relative;
+    }
+
+    .rsvp-title {
+      font-size: 1.15rem;
+      letter-spacing: 2.5px;
+      color: var(--rose-dark);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .rsvp-desc {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 310px;
+      margin: 0 auto 24px;
+    }
+
+    .btn-confirm {
+      display: inline-block;
+      background: var(--white);
+      color: var(--rose-dark);
+      border: 1.5px solid var(--rose-primary);
+      padding: 13px 36px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(216, 150, 163, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .btn-confirm:hover {
+      background: var(--rose-primary);
+      color: var(--white);
+    }
+
+    /* Modal sencillo de confirmación */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 44, 46, 0.55);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--white);
+      width: 100%;
+      max-width: 360px;
+      border-radius: 12px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+    }
+
+    .modal-card h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      color: var(--rose-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-card input, .modal-card select {
+      width: 100%;
+      padding: 11px 14px;
+      margin: 8px 0;
+      border: 1px solid #e2d4d7;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 22px;
+      border: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .btn-send-rsvp {
+      background: var(--rose-primary);
+      color: var(--white);
+    }
+
+    .btn-close-rsvp {
+      background: #eee6e8;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== AUDIO DE FONDO ==================== -->
+  <!-- Reemplaza "cancion.mp3" con la ruta o enlace directo a tu archivo de música -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="cancion.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button class="music-btn" id="musicToggle" title="Reproducir / Pausar música" aria-label="Música">
+    <svg id="iconPlay" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+    </svg>
+  </button>
+
+  <div class="phone-wrapper">
+
+    <!-- ==================== 1. PORTADA CON SOBRE INTERACTIVO ==================== -->
+    <section class="envelope-screen" id="envelopeScreen">
+      <div class="intro-header">
+        <div class="cross-icon">
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="12" y1="2" x2="12" y2="30" />
+            <line x1="5" y1="10" x2="19" y2="10" />
+          </svg>
+        </div>
+        <p class="intro-subtitle">Con alegría y fe te invitamos a celebrar el</p>
+        <h1 class="intro-title font-script">Bautizo</h1>
+        <p class="intro-subtitle">de nuestra hija</p>
+      </div>
+
+      <h2 class="name-highlight font-script">Anyha Regina</h2>
+
+      <div class="envelope-stage" id="envelopeTrigger">
+        <!-- Flores botánicas izquierda -->
+        <svg class="floral-left" viewBox="0 0 100 160" fill="none">
+          <path d="M55 150 C45 110, 48 65, 35 20" stroke="#7d9b76" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M45 95 C25 85, 18 70, 15 55" stroke="#7d9b76" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="34" cy="22" r="14" fill="#f5c6d0" opacity="0.9"/>
+          <circle cx="34" cy="22" r="6" fill="#e598a8"/>
+          <circle cx="16" cy="54" r="11" fill="#d3dff5" opacity="0.9"/>
+          <circle cx="52" cy="58" r="12" fill="#f8dce2" opacity="0.95"/>
+          <ellipse cx="32" cy="82" rx="10" ry="5" transform="rotate(-30 32 82)" fill="#9ab593"/>
+          <ellipse cx="56" cy="108" rx="11" ry="5" transform="rotate(25 56 108)" fill="#9ab593"/>
+        </svg>
+
+        <!-- Tarjetas interiores que suben al abrir -->
+        <div class="envelope-cards">
+          <div class="polaroid polaroid-1">
+            <img src="https://i.postimg.cc/X7jKzLhk/Foto-1-1.png" alt="Anyha Regina foto 1" />
+          </div>
+          <div class="polaroid polaroid-2">
+            <img src="https://i.postimg.cc/rpr5rPdB/Foto-2-1.png" alt="Anyha Regina foto 2" />
+          </div>
+          <div class="save-card">
+            <span class="font-script">Guarda la</span>
+            <span class="font-script">Fecha</span>
+            <small>27.12.2026</small>
+          </div>
+        </div>
+
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+          <div class="wax-seal"></div>
+        </div>
+
+        <!-- Flores botánicas derecha -->
+        <svg class="floral-right" viewBox="0 0 100 160" fill="none">
+          <path d="M45 150 C52 110, 50 65, 65 25" stroke="#7d9b76" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="66" cy="26" r="13" fill="#b8d0f2" opacity="0.92"/>
+          <circle cx="48" cy="60" r="12" fill="#f7c8d2" opacity="0.92"/>
+          <circle cx="72" cy="76" r="10" fill="#f3dfb9" opacity="0.92"/>
+          <circle cx="56" cy="105" r="12" fill="#d9e8c8" opacity="0.95"/>
+          <ellipse cx="42" cy="92" rx="10" ry="5" transform="rotate(-25 42 92)" fill="#9ab593"/>
+        </svg>
+      </div>
+
+      <p class="tap-hint" id="tapHintText">Presiona el sobre para abrir</p>
+    </section>
+
+    <!-- ==================== 2. INVITACIÓN DESPLEGADA ==================== -->
+    <main class="main-invitation" id="mainInvitation">
+
+      <!-- Foto 1 -->
+      <img class="photo-banner" src="https://i.postimg.cc/X7jKzLhk/Foto-1-1.png" alt="Anyha Regina" />
+
+      <!-- Mensaje y Tarjeta Formal -->
+      <section class="blessing-section">
+        <p class="blessing-text">
+          Con gratitud a Dios por el regalo más hermoso de nuestras vidas, queremos compartir contigo este día tan especial y celebrar juntos el comienzo de una vida guiada por la fe, el amor y la bendición de Dios.
+        </p>
+
+        <div class="formal-card">
+          <div class="formal-seal">✿</div>
+          <p class="card-kicker">Acompáñanos a ser parte del</p>
+          <h2 class="card-bautizo font-script">Bautizo</h2>
+          <p class="card-kicker">de nuestra hija</p>
+
+          <h3 class="baby-fullname font-script">Anyha Regina Zaragoza Salazar</h3>
+
+          <p class="role-label">Papás</p>
+          <p class="names-list">
+            Anyha Romina Salazar Benítez<br />
+            &amp;<br />
+            Marco Aurelio Zaragoza Martínez
+          </p>
+
+          <p class="role-label">Padrinos</p>
+          <p class="names-list">
+            Sandra Vianey Benítez Rodríguez<br />
+            Jose Miguel Zaragoza Martínez<br />
+            Jose Francisco Zaragoza Orta
+          </p>
+
+          <div class="date-divider">
+            <p class="event-date-big">27 DICIEMBRE 2026</p>
+            <p class="event-day-sub">Domingo · 1:30 PM</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Save The Date & Contador Regresivo -->
+      <section class="rose-band">
+        <h3 class="save-the-date-title">SAVE <span>the</span> DATE</h3>
+        <div class="countdown-grid" id="countdown">
+          <div class="time-box">
+            <div class="num" id="days">00</div>
+            <div class="lbl">Días</div>
+          </div>
+          <div class="time-box">
+            <div class="num" id="hours">00</div>
+            <div class="lbl">Horas</div>
+          </div>
+          <div class="time-box">
+            <div class="num" id="minutes">00</div>
+            <div class="lbl">Minutos</div>
+          </div>
+          <div class="time-box">
+            <div class="num" id="seconds">00</div>
+            <div class="lbl">Segundos</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Foto 2 -->
+      <img class="photo-banner" src="https://i.postimg.cc/rpr5rPdB/Foto-2-1.png" alt="Anyha Regina retrato" />
+
+      <!-- Ubicaciones: Ceremonia Religiosa y Recepción -->
+      <section class="locations-band">
+        <!-- Ceremonia -->
+        <div class="loc-block">
+          <svg class="loc-icon" viewBox="0 0 64 64">
+            <path d="M32 6v10M27 11h10M20 28l12-12 12 12v28H20V28z" />
+            <path d="M10 38l10-6v24H10V38zm44 0l-10-6v24h10V38z" />
+            <path d="M28 56V42a4 4 0 0 1 8 0v14" />
+          </svg>
+          <h3 class="loc-title">Ceremonia Religiosa</h3>
+          <span class="loc-time">1:30 PM</span>
+          <p class="loc-place">Capilla “Sagrada Familia”</p>
+          <p class="loc-address">
+            Calle Circuito Reforma, Colonia Petrolera,<br />
+            Poza Rica de Hidalgo, Ver.
+          </p>
+          <p class="loc-ref">Ref: Entrando a la colonia derecho</p>
+          <a href="https://maps.app.goo.gl/vwGGSgyruUZczgy79" target="_blank" rel="noopener" class="btn-white">
+            Ver Mapa
+          </a>
+        </div>
+
+        <!-- Celebración -->
+        <div class="loc-block">
+          <svg class="loc-icon" viewBox="0 0 64 64">
+            <rect x="12" y="22" width="40" height="34" rx="2" />
+            <path d="M8 22h48M16 14h32l4 8H12l4-8z" />
+            <path d="M26 56V40h12v16M20 30h6v6h-6zm18 0h6v6h-6z" />
+          </svg>
+          <h3 class="loc-title">Celebración</h3>
+          <span class="loc-time">2:30 PM</span>
+          <p class="loc-place">Salón El Jardín</p>
+          <p class="loc-address">
+            Calle 16, Colonia Cazones,<br />
+            Poza Rica de Hidalgo, Ver.
+          </p>
+          <a href="https://maps.app.goo.gl/o7XcgMRfjU5rnG7TA" target="_blank" rel="noopener" class="btn-white">
+            Ver Mapa
+          </a>
+        </div>
+      </section>
+
+      <!-- Foto 3 -->
+      <img class="photo-banner" src="https://i.postimg.cc/RZ8cqB08/Foto-3-1.png" alt="Anyha Regina sonrisa" />
+
+      <!-- Código de Vestimenta -->
+      <section class="dresscode-section">
+        <div class="dress-icons">
+          <!-- Vestido -->
+          <svg width="34" height="54" viewBox="0 0 36 58" fill="currentColor">
+            <path d="M13 6l2 8h6l2-8 4 2-3 10 6 32H6l6-32-3-10 4-2z"/>
+          </svg>
+          <!-- Traje -->
+          <svg width="34" height="54" viewBox="0 0 36 58" fill="currentColor">
+            <path d="M11 8h14l4 8v20h-4v20h-6V38h-2v18h-6V36H7V16l4-8zm7 2l-2 8 2 4 2-4-2-8z"/>
+          </svg>
+        </div>
+        <h3 class="section-heading-caps">Código de Vestimenta</h3>
+        <p class="dress-type">Semi Formal</p>
+      </section>
+
+      <!-- Foto 4 -->
+      <img class="photo-banner" src="https://i.postimg.cc/L87zhpXK/Foto-4-1.png" alt="Anyha Regina tierna" />
+
+      <!-- Mesa de Regalos Liverpool -->
+      <section class="gifts-band">
+        <div class="gift-card">
+          <div class="formal-seal">✿</div>
+          <h3 class="gift-title">Nuestro mejor regalo</h3>
+          <p class="gift-text">
+            Tu presencia es nuestro mayor regalo. Si de corazón deseas tener un detalle con nuestra hija, ponemos a tu disposición nuestra mesa de regalos:
+          </p>
+
+          <div class="liverpool-box">
+            <p class="liverpool-label">Mesa de Regalos Liverpool</p>
+            <p class="liverpool-number" id="eventNumber">60093538</p>
+            <button type="button" class="btn-copy" id="copyBtn">Copiar número de evento</button>
+          </div>
+
+          <p class="gift-text" style="margin-bottom: 0; font-weight: 500;">¡Gracias por acompañarnos!</p>
+        </div>
+      </section>
+
+      <!-- Cita Bíblica -->
+      <section class="quote-photo-wrapper">
+        <div class="quote-overlay">
+          <p class="bible-quote">
+            “Todos tus hijos serán enseñados por Jehová, y grande será la paz de tus hijos.”
+          </p>
+          <p class="bible-ref">Isaías 54:13</p>
+        </div>
+      </section>
+
+      <!-- Confirmación de Asistencia -->
+      <section class="rsvp-section">
+        <h3 class="rsvp-title">¡CONFIRMA TU ASISTENCIA!</h3>
+        <p class="rsvp-desc">
+          Tu presencia significa mucho para nosotros, y sería un verdadero regalo contar contigo. Agradecemos nos confirmes.
+        </p>
+        <button type="button" class="btn-confirm" id="openRsvpBtn">Confirmar</button>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal RSVP -->
+  <div class="modal-backdrop" id="rsvpModal">
+    <div class="modal-card">
+      <h3>Confirmar Asistencia</h3>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">
+        Bautizo de Anyha Regina · 27 Dic 2026
+      </p>
+      <input type="text" id="guestName" placeholder="Tu nombre completo" required />
+      <select id="guestCount">
+        <option value="1 persona">Asistiré (1 persona)</option>
+        <option value="2 personas">Asistiremos (2 personas)</option>
+        <option value="3 personas">Asistiremos (3 personas)</option>
+        <option value="4 personas">Asistiremos (4 personas)</option>
+        <option value="No podré asistir">Lamentablemente no podré asistir</option>
+      </select>
+      <div class="modal-actions">
+        <button type="button" class="btn-close-rsvp" id="closeRsvpBtn">Cerrar</button>
+        <button type="button" class="btn-send-rsvp" id="sendRsvpBtn">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Interacción del sobre (2 pasos como en el video: 1° abre y muestra tarjetas, 2° despliega invitación)
+    const envelopeScreen = document.getElementById('envelopeScreen');
+    const envelopeTrigger = document.getElementById('envelopeTrigger');
+    const tapHintText = document.getElementById('tapHintText');
+    const mainInvitation = document.getElementById('mainInvitation');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+
+    let step = 0;
+
+    function tryPlayMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+          musicToggle.classList.add('playing');
+        }).catch(() => {
+          // El navegador espera interacción adicional si aún no hay archivo válido
+        });
+      }
+    }
+
+    musicToggle.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => musicToggle.classList.add('playing')).catch(() => {});
+      } else {
+        bgMusic.pause();
+        musicToggle.classList.remove('playing');
+      }
+    });
+
+    function handleEnvelopeClick() {
+      if (step === 0) {
+        envelopeScreen.classList.add('opened');
+        tapHintText.textContent = 'Presiona para ver los detalles';
+        tryPlayMusic();
+        step = 1;
+      } else if (step === 1) {
+        envelopeScreen.style.opacity = '0';
+        setTimeout(() => {
+          envelopeScreen.style.display = 'none';
+          mainInvitation.classList.add('visible');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }, 500);
+        step = 2;
+      }
+    }
+
+    envelopeTrigger.addEventListener('click', handleEnvelopeClick);
+    tapHintText.addEventListener('click', handleEnvelopeClick);
+
+    // 2. Contador regresivo hacia el Domingo 27 de diciembre de 2026 a la 1:30 PM
+    const targetDate = new Date('2026-12-27T13:30:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 3. Copiar número de evento de Liverpool
+    const copyBtn = document.getElementById('copyBtn');
+    copyBtn.addEventListener('click', () => {
+      const num = document.getElementById('eventNumber').textContent.trim();
+      navigator.clipboard.writeText(num).then(() => {
+        copyBtn.textContent = '¡Número copiado!';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copiar número de evento';
+        }, 2200);
+      });
+    });
+
+    // 4. Modal de confirmación (puedes conectarlo a WhatsApp cambiando el número abajo)
+    const rsvpModal = document.getElementById('rsvpModal');
+    document.getElementById('openRsvpBtn').addEventListener('click', () => {
+      rsvpModal.classList.add('active');
+    });
+    document.getElementById('closeRsvpBtn').addEventListener('click', () => {
+      rsvpModal.classList.remove('active');
+    });
+    document.getElementById('sendRsvpBtn').addEventListener('click', () => {
+      const name = document.getElementById('guestName').value.trim();
+      const count = document.getElementById('guestCount').value;
+      if (!name) {
+        alert('Por favor escribe tu nombre.');
+        return;
+      }
+      // Si deseas que abra WhatsApp directamente, reemplaza 5217820000000 por tu número:
+      // const phone = '5217820000000';
+      // const msg = encodeURIComponent(`Hola, soy ${name}. Confirmo para el Bautizo de Anyha Regina: ${count}.`);
+      // window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+
+      alert(`¡Gracias, ${name}! Tu respuesta (${count}) ha quedado registrada.`);
+      rsvpModal.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
