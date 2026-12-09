@@ -119,91 +119,104 @@
       z-index: 3;
     }
 
-    .fd-card-tl {
-      top: -34px;
-      left: -32px;
-      width: 132px;
-      opacity: 0.96;
-      transform: rotate(-10deg);
-    }
-
-    .fd-card-tr {
-      top: -28px;
-      right: -34px;
-      width: 126px;
-      opacity: 0.95;
-      transform: rotate(12deg);
-    }
-
-    .fd-card-bl {
-      bottom: -32px;
-      left: -28px;
-      width: 136px;
-      opacity: 0.94;
-    }
-
-    .fd-card-br {
-      bottom: -30px;
-      right: -28px;
-      width: 130px;
-      opacity: 0.94;
-      transform: scaleX(-1);
-    }
-
-    .fd-loc-left {
-      top: 14px;
-      left: -34px;
-      width: 122px;
-      opacity: 0.9;
-    }
-
-    .fd-loc-right {
-      bottom: 20px;
-      right: -34px;
-      width: 126px;
-      opacity: 0.9;
-    }
-
-    .fd-dress-tl {
-      top: 6px;
-      left: -26px;
-      width: 112px;
+    /* Esquinas de Ceremonia Religiosa: encima de la trama (z-index: 1) y detrás del texto (z-index: 2) */
+    .ceremony-corner-tl {
+      position: absolute;
+      pointer-events: none;
+      object-fit: contain;
+      top: 5px;
+      left: -18px;
+      width: 170px;
       opacity: 0.92;
+      z-index: 1;
     }
 
-    .fd-dress-br {
-      bottom: 4px;
-      right: -26px;
-      width: 116px;
+    .ceremony-corner-br {
+      position: absolute;
+      pointer-events: none;
+      object-fit: contain;
+      bottom: 12px;
+      right: -18px;
+      width: 170px;
       opacity: 0.92;
+      z-index: 1;
     }
 
-    .fd-gift-top {
-      top: -48px;
-      right: -26px;
-      width: 134px;
-      opacity: 0.96;
-    }
-
-    .fd-gift-bottom {
-      bottom: -32px;
-      left: -26px;
-      width: 132px;
+    /* Laterales de Código de Vestimenta: proporcionados sin aplastar */
+    .dresscode-side-left {
+      position: absolute;
+      pointer-events: none;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      height: 100%;
+      width: auto;
+      object-fit: contain;
       opacity: 0.95;
+      z-index: 1;
     }
 
-    .fd-rsvp-left {
-      top: -18px;
-      left: -30px;
-      width: 120px;
-      opacity: 0.9;
+    .dresscode-side-right {
+      position: absolute;
+      pointer-events: none;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.95;
+      z-index: 1;
     }
 
-    .fd-rsvp-right {
-      bottom: 8px;
-      right: -30px;
-      width: 124px;
-      opacity: 0.9;
+    /* Esquinas superiores de "Nuestro mejor regalo" */
+    .gift-corner-tl {
+      position: absolute;
+      pointer-events: none;
+      object-fit: contain;
+      top: -16px;
+      left: -14px;
+      width: 145px;
+      opacity: 0.95;
+      z-index: 1;
+    }
+
+    .gift-corner-tr {
+      position: absolute;
+      pointer-events: none;
+      object-fit: contain;
+      top: -16px;
+      right: -14px;
+      width: 145px;
+      opacity: 0.95;
+      z-index: 1;
+    }
+
+    /* Laterales de "Confirma tu asistencia" (de arriba hacia abajo manteniendo su proporción real sin aplastarse) */
+    .rsvp-side-left {
+      position: absolute;
+      pointer-events: none;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.95;
+      z-index: 1;
+    }
+
+    .rsvp-side-right {
+      position: absolute;
+      pointer-events: none;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.95;
+      z-index: 1;
     }
 
     /* ==================== PANTALLA 1: SOBRE INTERACTIVO ==================== */
@@ -279,6 +292,11 @@
       border-radius: 6px;
       box-shadow: 0 16px 35px rgba(94, 75, 78, 0.18);
       z-index: 2;
+      overflow: hidden;
+    }
+
+    .envelope-screen.opened .envelope-body {
+      overflow: visible;
     }
 
     /* Relieve floral sutil en la solapa */
@@ -343,20 +361,24 @@
       pointer-events: none;
     }
 
-    /* Tarjetas que emergen al abrir el sobre (Save the date + Polaroids) */
+    /* Tarjetas ocultas dentro del sobre hasta que se abre */
     .envelope-cards {
       position: absolute;
-      top: 12px;
+      top: 68px;
       left: 16px;
       right: 16px;
-      height: 190px;
-      z-index: 3;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      height: 150px;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(20px) scale(0.88);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.45s ease 0.2s, z-index 0s linear 0.35s;
       pointer-events: none;
     }
 
     .envelope-screen.opened .envelope-cards {
-      transform: translateY(-92px);
+      z-index: 5;
+      opacity: 1;
+      transform: translateY(-96px) scale(1);
     }
 
     .polaroid {
@@ -419,23 +441,25 @@
       letter-spacing: 0.8px;
     }
 
-    /* Decoración floral lateral en SVG */
-    .floral-left, .floral-right {
+    /* Imágenes laterales del intro */
+    .intro-flower-left {
       position: absolute;
       pointer-events: none;
+      object-fit: contain;
+      top: 16px;
+      left: -24px;
+      width: 105px;
       z-index: 7;
     }
 
-    .floral-left {
-      left: -26px;
-      top: 18px;
-      width: 95px;
-    }
-
-    .floral-right {
-      right: -24px;
+    .intro-flower-right {
+      position: absolute;
+      pointer-events: none;
+      object-fit: contain;
       bottom: -14px;
-      width: 95px;
+      right: -24px;
+      width: 105px;
+      z-index: 7;
     }
 
     .tap-hint {
@@ -481,7 +505,7 @@
 
     /* Bloque de versículo / agradecimiento + Tarjeta principal */
     .blessing-section {
-      padding: 36px 24px 54px;
+      padding: 36px 0 54px;
       text-align: center;
       background-color: var(--cream-bg);
       background-image: var(--pattern-cream);
@@ -495,17 +519,20 @@
       color: var(--text-main);
       max-width: 340px;
       margin: 0 auto 32px;
+      padding: 0 24px;
     }
 
     .formal-card {
-      background-color: var(--white);
-      background-image: var(--pattern-cream);
-      padding: 42px 22px 38px;
-      border-radius: 4px;
-      box-shadow: 0 12px 32px rgba(94, 75, 78, 0.1);
+      width: 100%;
+      background-color: transparent;
+      background-image: url("https://i.postimg.cc/j5nxy96d/BAUTIZO-ENCABEZADO.png");
+      background-repeat: no-repeat;
+      background-position: top center;
+      background-size: 100% 100%;
+      padding: 112px 48px 52px;
+      border-radius: 0;
       position: relative;
       margin-top: 26px;
-      border-top: 4px solid var(--envelope-beige);
     }
 
     .formal-seal {
@@ -513,7 +540,7 @@
       height: 50px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #f0d79c, #c59849 70%, #9a712b 100%);
-      margin: -66px auto 18px;
+      margin: -138px auto 34px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -523,46 +550,48 @@
     }
 
     .card-kicker {
-      font-size: 0.68rem;
-      letter-spacing: 2px;
+      font-size: 0.62rem;
+      letter-spacing: 1.6px;
+      line-height: 1.45;
       text-transform: uppercase;
       color: var(--text-muted);
     }
 
     .card-bautizo {
-      font-size: 3.6rem;
+      font-size: 3.2rem;
       color: var(--rose-primary);
       line-height: 1.05;
       margin: 4px 0;
     }
 
     .baby-fullname {
-      font-size: 2.15rem;
+      font-size: 2.05rem;
       color: var(--text-main);
-      margin: 14px 0 22px;
-      line-height: 1.15;
+      margin: 12px 0 18px;
+      line-height: 1.08;
     }
 
     .role-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--rose-dark);
-      margin: 18px 0 6px;
+      margin: 14px 0 5px;
     }
 
     .names-list {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 600;
       color: var(--text-main);
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .date-divider {
-      margin: 26px auto 12px;
-      padding-top: 18px;
+      max-width: 220px;
+      margin: 20px auto 8px;
+      padding-top: 14px;
       border-top: 1px solid #eee4e6;
     }
 
@@ -727,6 +756,16 @@
       background-color: var(--cream-bg);
       background-image: var(--pattern-cream);
       position: relative;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dresscode-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
     }
 
     .dress-icons {
@@ -766,10 +805,22 @@
       background-color: var(--white);
       background-image: var(--pattern-cream);
       color: var(--text-main);
-      padding: 40px 24px 34px;
+      padding: 86px 24px 38px;
       border-radius: 4px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
       position: relative;
+      overflow: hidden;
+    }
+
+    .gift-card .formal-seal {
+      margin: -34px auto 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .gift-content {
+      position: relative;
+      z-index: 2;
     }
 
     .gift-title {
@@ -866,6 +917,16 @@
       background-color: #f8eff1;
       background-image: var(--pattern-cream), radial-gradient(circle at center, rgba(255, 255, 255, 0.85) 0%, rgba(248, 239, 241, 0.85) 100%);
       position: relative;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rsvp-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
     }
 
     .rsvp-title {
@@ -980,7 +1041,6 @@
 <body>
 
   <!-- ==================== AUDIO DE FONDO ==================== -->
-  <!-- Reemplaza "cancion.mp3" con la ruta o enlace directo a tu archivo de música -->
   <audio id="bgMusic" loop preload="auto">
     <source src="youll-be-in-my-heart.mp3" type="audio/mpeg" />
   </audio>
@@ -1010,48 +1070,32 @@
       <h2 class="name-highlight font-script">Anyha Regina</h2>
 
       <div class="envelope-stage" id="envelopeTrigger">
-        <!-- Flores botánicas izquierda -->
-        <svg class="floral-left" viewBox="0 0 100 160" fill="none">
-          <path d="M55 150 C45 110, 48 65, 35 20" stroke="#7d9b76" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M45 95 C25 85, 18 70, 15 55" stroke="#7d9b76" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="34" cy="22" r="14" fill="#f5c6d0" opacity="0.9"/>
-          <circle cx="34" cy="22" r="6" fill="#e598a8"/>
-          <circle cx="16" cy="54" r="11" fill="#d3dff5" opacity="0.9"/>
-          <circle cx="52" cy="58" r="12" fill="#f8dce2" opacity="0.95"/>
-          <ellipse cx="32" cy="82" rx="10" ry="5" transform="rotate(-30 32 82)" fill="#9ab593"/>
-          <ellipse cx="56" cy="108" rx="11" ry="5" transform="rotate(25 56 108)" fill="#9ab593"/>
-        </svg>
-
-        <!-- Tarjetas interiores que suben al abrir -->
-        <div class="envelope-cards">
-          <div class="polaroid polaroid-1">
-            <img src="https://i.postimg.cc/X7jKzLhk/Foto-1-1.png" alt="Anyha Regina foto 1" />
-          </div>
-          <div class="polaroid polaroid-2">
-            <img src="https://i.postimg.cc/rpr5rPdB/Foto-2-1.png" alt="Anyha Regina foto 2" />
-          </div>
-          <div class="save-card">
-            <span class="font-script">Guarda la</span>
-            <span class="font-script">Fecha</span>
-            <small>27.12.2026</small>
-          </div>
-        </div>
+        <!-- Flor izquierda del intro -->
+        <img class="intro-flower-left" src="https://i.postimg.cc/rmxqsH2P/FLOR-1-INTRO.png" alt="" />
 
         <div class="envelope-body">
+          <!-- Tarjetas ocultas dentro del sobre hasta abrirlo -->
+          <div class="envelope-cards">
+            <div class="polaroid polaroid-1">
+              <img src="https://i.postimg.cc/X7jKzLhk/Foto-1-1.png" alt="Anyha Regina foto 1" />
+            </div>
+            <div class="polaroid polaroid-2">
+              <img src="https://i.postimg.cc/rpr5rPdB/Foto-2-1.png" alt="Anyha Regina foto 2" />
+            </div>
+            <div class="save-card">
+              <span class="font-script">Guarda la</span>
+              <span class="font-script">Fecha</span>
+              <small>27.12.2026</small>
+            </div>
+          </div>
+
           <div class="envelope-flap"></div>
           <div class="envelope-pocket"></div>
           <div class="wax-seal"></div>
         </div>
 
-        <!-- Flores botánicas derecha -->
-        <svg class="floral-right" viewBox="0 0 100 160" fill="none">
-          <path d="M45 150 C52 110, 50 65, 65 25" stroke="#7d9b76" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="66" cy="26" r="13" fill="#b8d0f2" opacity="0.92"/>
-          <circle cx="48" cy="60" r="12" fill="#f7c8d2" opacity="0.92"/>
-          <circle cx="72" cy="76" r="10" fill="#f3dfb9" opacity="0.92"/>
-          <circle cx="56" cy="105" r="12" fill="#d9e8c8" opacity="0.95"/>
-          <ellipse cx="42" cy="92" rx="10" ry="5" transform="rotate(-25 42 92)" fill="#9ab593"/>
-        </svg>
+        <!-- Flor derecha del intro -->
+        <img class="intro-flower-right" src="https://i.postimg.cc/HxXTnN16/FLOR-2-INTRO.png" alt="" />
       </div>
 
       <p class="tap-hint" id="tapHintText">Presiona el sobre para abrir</p>
@@ -1070,17 +1114,12 @@
         </p>
 
         <div class="formal-card">
-          <img class="flower-decor fd-card-tl" src="https://i.postimg.cc/mgtJbWZ3/vecteezy-watercolor-floral-botanical-13182190.png" alt="" />
-          <img class="flower-decor fd-card-tr" src="https://i.postimg.cc/FH789XFj/vecteezy-ai-generated-serene-mimosa-spring-flowers-in-watercolor-41303004.png" alt="" />
-          <img class="flower-decor fd-card-bl" src="https://i.postimg.cc/4xqMy2n0/vecteezy-vintage-water-color-flower-element-22727308.png" alt="" />
-          <img class="flower-decor fd-card-br" src="https://i.postimg.cc/GmVNtg9G/vecteezy-watercolor-flower-and-leaves-on-a-transparent-background-48078012.png" alt="" />
-
           <div class="formal-seal">✿</div>
-          <p class="card-kicker">Acompáñanos a ser parte del</p>
+          <p class="card-kicker">Acompáñanos a <br />ser parte del</p>
           <h2 class="card-bautizo font-script">Bautizo</h2>
           <p class="card-kicker">de nuestra hija</p>
 
-          <h3 class="baby-fullname font-script">Anyha Regina Zaragoza Salazar</h3>
+          <h3 class="baby-fullname font-script">Anyha Regina<br />Zaragoza Salazar</h3>
 
           <p class="role-label">Papás</p>
           <p class="names-list">
@@ -1131,8 +1170,8 @@
 
       <!-- Ubicaciones: Ceremonia Religiosa y Recepción -->
       <section class="locations-band">
-        <img class="flower-decor fd-loc-left" src="https://i.postimg.cc/tCr8Q4bC/89789-hyacinth-plant-des-fleurs-illustration-belles-flower.png" alt="" />
-        <img class="flower-decor fd-loc-right" src="https://i.postimg.cc/RZNyMxCv/vecteezy-chrysanthemum-flower-on-transparent-background-47826940.png" alt="" />
+        <img class="ceremony-corner-tl" src="https://i.postimg.cc/Vv5ZKwrk/ESQ-SUP-IZQ.png" alt="" />
+        <img class="ceremony-corner-br" src="https://i.postimg.cc/8Cz1TFqG/ESQ-INF-DER-2.png" alt="" />
 
         <!-- Ceremonia -->
         <div class="loc-block">
@@ -1179,21 +1218,23 @@
 
       <!-- Código de Vestimenta -->
       <section class="dresscode-section">
-        <img class="flower-decor fd-dress-tl" src="https://i.postimg.cc/Pr60s5Ht/Drawing-Of-Flowers-PNG-Image.png" alt="" />
-        <img class="flower-decor fd-dress-br" src="https://i.postimg.cc/Bnkyb7th/vecteezy-a-captivating-close-up-of-a-pink-dahlia-in-full-bloom-with-57286068.png" alt="" />
+        <img class="dresscode-side-left" src="https://i.postimg.cc/vZjqKNFX/LADO-IZQUIERDO.png" alt="" />
+        <img class="dresscode-side-right" src="https://i.postimg.cc/Sx5TPvFg/LADO-DERECHO.png" alt="" />
 
-        <div class="dress-icons">
-          <!-- Vestido -->
-          <svg width="34" height="54" viewBox="0 0 36 58" fill="currentColor">
-            <path d="M13 6l2 8h6l2-8 4 2-3 10 6 32H6l6-32-3-10 4-2z"/>
-          </svg>
-          <!-- Traje -->
-          <svg width="34" height="54" viewBox="0 0 36 58" fill="currentColor">
-            <path d="M11 8h14l4 8v20h-4v20h-6V38h-2v18h-6V36H7V16l4-8zm7 2l-2 8 2 4 2-4-2-8z"/>
-          </svg>
+        <div class="dresscode-content">
+          <div class="dress-icons">
+            <!-- Vestido -->
+            <svg width="34" height="54" viewBox="0 0 36 58" fill="currentColor">
+              <path d="M13 6l2 8h6l2-8 4 2-3 10 6 32H6l6-32-3-10 4-2z"/>
+            </svg>
+            <!-- Traje -->
+            <svg width="34" height="54" viewBox="0 0 36 58" fill="currentColor">
+              <path d="M11 8h14l4 8v20h-4v20h-6V38h-2v18h-6V36H7V16l4-8zm7 2l-2 8 2 4 2-4-2-8z"/>
+            </svg>
+          </div>
+          <h3 class="section-heading-caps">Código de Vestimenta</h3>
+          <p class="dress-type">Libre Elección</p>
         </div>
-        <h3 class="section-heading-caps">Código de Vestimenta</h3>
-        <p class="dress-type">Libre Elección</p>
       </section>
 
       <!-- Foto 4 -->
@@ -1202,47 +1243,39 @@
       <!-- Mesa de Regalos Liverpool -->
       <section class="gifts-band">
         <div class="gift-card">
-          <img class="flower-decor fd-gift-top" src="https://i.postimg.cc/FH8qzC10/vecteezy-watercolor-bouquet-flower-watercolor-cup-design-flower-44777972.png" alt="" />
-          <img class="flower-decor fd-gift-bottom" src="https://i.postimg.cc/GhM6wmR3/122bbc70304973-5b9f91acd5484.webp" alt="" />
+          <img class="gift-corner-tl" src="https://i.postimg.cc/d3CZq65B/SUP-IZQUIERDA.png" alt="" />
+          <img class="gift-corner-tr" src="https://i.postimg.cc/sgTd2rQ6/SUP-DERECHA.png" alt="" />
 
           <div class="formal-seal">✿</div>
-          <h3 class="gift-title">Nuestro mejor regalo</h3>
-          <p class="gift-text">
-            Tu presencia es nuestro mayor regalo. Si de corazón deseas tener un detalle con nuestra hija, ponemos a tu disposición nuestra mesa de regalos:
-          </p>
+          <div class="gift-content">
+            <h3 class="gift-title">Nuestro mejor regalo</h3>
+            <p class="gift-text">
+              Tu presencia es nuestro mayor regalo. Si de corazón deseas tener un detalle con nuestra hija, ponemos a tu disposición nuestra mesa de regalos:
+            </p>
 
-          <div class="liverpool-box">
-            <p class="liverpool-label">Mesa de Regalos Liverpool</p>
-            <p class="liverpool-number" id="eventNumber">60093538</p>
-            <button type="button" class="btn-copy" id="copyBtn">Copiar número de evento</button>
+            <div class="liverpool-box">
+              <p class="liverpool-label">Mesa de Regalos Liverpool</p>
+              <p class="liverpool-number" id="eventNumber">60093538</p>
+              <button type="button" class="btn-copy" id="copyBtn">Copiar número de evento</button>
+            </div>
+
+            <p class="gift-text" style="margin-bottom: 0; font-weight: 500;">¡Gracias por acompañarnos!</p>
           </div>
-
-          <p class="gift-text" style="margin-bottom: 0; font-weight: 500;">¡Gracias por acompañarnos!</p>
         </div>
       </section>
-
-      <!-- Cita Bíblica -->
-      
-      <!--<section class="quote-photo-wrapper">
-        <div class="quote-overlay">
-          <p class="bible-quote">
-            “Todos tus hijos serán enseñados por Jehová, y grande será la paz de tus hijos.”
-          </p>
-          <p class="bible-ref">Isaías 54:13</p>
-        </div>
-      </section>
-      -->
 
       <!-- Confirmación de Asistencia -->
       <section class="rsvp-section">
-        <img class="flower-decor fd-rsvp-left" src="https://i.postimg.cc/mgtJbWZ3/vecteezy-watercolor-floral-botanical-13182190.png" alt="" />
-        <img class="flower-decor fd-rsvp-right" src="https://i.postimg.cc/GmVNtg9G/vecteezy-watercolor-flower-and-leaves-on-a-transparent-background-48078012.png" alt="" />
+        <img class="rsvp-side-left" src="https://i.postimg.cc/CxS7QnKv/PIE-IZQUIERDO.png" alt="" />
+        <img class="rsvp-side-right" src="https://i.postimg.cc/zG87cHfS/PIE-DERECHO.png" alt="" />
 
-        <h3 class="rsvp-title">¡CONFIRMA TU ASISTENCIA!</h3>
-        <p class="rsvp-desc">
-          Tu presencia significa mucho para nosotros, y sería un verdadero regalo contar contigo. Agradecemos nos confirmes.
-        </p>
-        <button type="button" class="btn-confirm" id="openRsvpBtn">Confirmar</button>
+        <div class="rsvp-content">
+          <h3 class="rsvp-title">¡CONFIRMA TU ASISTENCIA!</h3>
+          <p class="rsvp-desc">
+            Tu presencia significa mucho para nosotros, y sería un verdadero regalo contar contigo. Agradecemos nos confirmes.
+          </p>
+          <button type="button" class="btn-confirm" id="openRsvpBtn">Confirmar</button>
+        </div>
       </section>
 
     </main>
@@ -1271,7 +1304,7 @@
   </div>
 
   <script>
-    // 1. Interacción del sobre (2 pasos como en el video: 1° abre y muestra tarjetas, 2° despliega invitación)
+    // 1. Interacción del sobre
     const envelopeScreen = document.getElementById('envelopeScreen');
     const envelopeTrigger = document.getElementById('envelopeTrigger');
     const tapHintText = document.getElementById('tapHintText');
@@ -1285,9 +1318,7 @@
       if (bgMusic.paused) {
         bgMusic.play().then(() => {
           musicToggle.classList.add('playing');
-        }).catch(() => {
-          // El navegador espera interacción adicional si aún no hay archivo válido
-        });
+        }).catch(() => {});
       }
     }
 
@@ -1361,7 +1392,7 @@
       });
     });
 
-    // 4. Modal de confirmación (puedes conectarlo a WhatsApp cambiando el número abajo)
+    // 4. Modal de confirmación
     const rsvpModal = document.getElementById('rsvpModal');
     document.getElementById('openRsvpBtn').addEventListener('click', () => {
       rsvpModal.classList.add('active');
@@ -1376,10 +1407,9 @@
         alert('Por favor escribe tu nombre.');
         return;
       }
-      // Si deseas que abra WhatsApp directamente, reemplaza 5217820000000 por tu número:
-       const phone = '5217820000000';
-       const msg = encodeURIComponent(`Hola, soy ${name}. Confirmo para el Bautizo de Anyha Regina: ${count}.`);
-       window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+      const phone = '5217820000000';
+      const msg = encodeURIComponent(`Hola, soy ${name}. Confirmo para el Bautizo de Anyha Regina: ${count}.`);
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
 
       alert(`¡Gracias, ${name}! Tu respuesta (${count}) ha quedado registrada.`);
       rsvpModal.classList.remove('active');
