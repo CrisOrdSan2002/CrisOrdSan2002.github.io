@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV Años - Emma Sofía García Galindo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Tipografías elegantes para Bosque Encantado -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconos elegantes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#040917',
+                            900: '#060d1f',
+                            800: '#0a1633',
+                            700: '#10234d',
+                            600: '#1a356e',
+                            500: '#2b4c7e',
+                            400: '#3b629b',
+                            300: '#5a82bd',
+                        },
+                        gold: {
+                            100: '#fbf6e2',
+                            200: '#f5df96',
+                            300: '#e5c158',
+                            400: '#d4af37',
+                            500: '#b59021',
+                            600: '#8f6f14',
+                        },
+                        ice: '#8ab4f8'
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', '"Alex Brush"', 'cursive'],
+                        display: ['"Cinzel Decorative"', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para atmósfera de Bosque Encantado Nocturno Azul Marino */
+        body {
+            background-color: #060d1f;
+            color: #fbf6e2;
+            overflow-x: hidden;
+        }
+
+        /* Fondo con gradiente de cielo nocturno azul marino y resplandor lunar */
+        .enchanted-navy-bg {
+            background: 
+                radial-gradient(circle at 50% 10%, rgba(59, 98, 155, 0.32) 0%, rgba(16, 35, 77, 0.55) 38%, rgba(6, 13, 31, 0.98) 78%),
+                linear-gradient(180deg, #0a1633 0%, #060d1f 45%, #040917 100%);
+        }
+
+        /* Texto con efecto dorado champagne metálico */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fbf6e2 0%, #f5df96 35%, #d4af37 70%, #f5df96 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 2px 18px rgba(212, 175, 55, 0.22);
+        }
+
+        /* Tarjetas estilo cristal azul marino profundo con borde dorado */
+        .glass-navy {
+            background: rgba(10, 22, 51, 0.68);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 193, 88, 0.28);
+            box-shadow: 0 12px 40px -5px rgba(2, 6, 18, 0.8), inset 0 0 24px rgba(138, 180, 248, 0.06);
+        }
+
+        /* Botón dorado mágico */
+        .btn-gold {
+            background: linear-gradient(135deg, #e5c158 0%, #b59021 100%);
+            color: #060d1f;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #f5df96 0%, #e5c158 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(229, 193, 88, 0.55);
+        }
+
+        /* Animación de entrada al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animación de ondas musicales para el botón flotante */
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(229, 193, 88, 0.65); }
+            70% { box-shadow: 0 0 0 14px rgba(229, 193, 88, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(229, 193, 88, 0); }
+        }
+        .music-playing {
+            animation: pulse-gold 2s infinite;
+        }
+
+        /* Animación de barras de ecualizador */
+        .eq-bar {
+            width: 3px;
+            background-color: #060d1f;
+            border-radius: 2px;
+            transition: height 0.2s ease;
+        }
+        .playing .eq-bar:nth-child(1) { animation: eq 0.8s infinite ease-in-out alternate; }
+        .playing .eq-bar:nth-child(2) { animation: eq 0.5s infinite ease-in-out alternate 0.2s; }
+        .playing .eq-bar:nth-child(3) { animation: eq 0.9s infinite ease-in-out alternate 0.4s; }
+
+        @keyframes eq {
+            0% { height: 4px; }
+            100% { height: 16px; }
+        }
+
+        /* Animación lenta de desplazamiento horizontal de niebla */
+        @keyframes mist-drift-left {
+            0% { transform: translateX(-4%) scaleX(1.05); }
+            50% { transform: translateX(4%) scaleX(1.1); }
+            100% { transform: translateX(-4%) scaleX(1.05); }
+        }
+        @keyframes mist-drift-right {
+            0% { transform: translateX(4%) scaleX(1.08); }
+            50% { transform: translateX(-4%) scaleX(1.03); }
+            100% { transform: translateX(4%) scaleX(1.08); }
+        }
+
+        .mist-layer-1 {
+            background: radial-gradient(ellipse 80% 55% at 30% 75%, rgba(74, 114, 176, 0.28) 0%, rgba(29, 53, 102, 0.12) 55%, transparent 80%);
+            filter: blur(18px);
+            animation: mist-drift-left 22s ease-in-out infinite;
+        }
+        .mist-layer-2 {
+            background: linear-gradient(180deg, transparent 35%, rgba(59, 98, 155, 0.32) 72%, rgba(16, 35, 77, 0.78) 100%);
+            filter: blur(12px);
+            animation: mist-drift-right 18s ease-in-out infinite;
+        }
+        .mist-layer-3 {
+            background: radial-gradient(ellipse 90% 45% at 70% 88%, rgba(138, 180, 248, 0.22) 0%, rgba(29, 53, 102, 0.45) 50%, rgba(6, 13, 31, 0.95) 95%);
+            filter: blur(10px);
+            animation: mist-drift-left 15s ease-in-out infinite;
+        }
+
+        /* Canvas de luciérnagas fijo al fondo */
+        #fireflies-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        /* Marco encantado para fotografía final */
+        .photo-frame {
+            position: relative;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(229,193,88,0.48), rgba(16,35,77,0.88), rgba(138,180,248,0.35), rgba(229,193,88,0.48));
+            border-radius: 24px;
+            box-shadow: 0 20px 55px rgba(2, 6, 18, 0.85), 0 0 35px rgba(138, 180, 248, 0.18);
+        }
+    </style>
+</head>
+<body class="enchanted-navy-bg font-sans antialiased selection:bg-gold-300 selection:text-navy-950">
+
+    <!-- ==================== ESCENARIO ATMOSFÉRICO: BOSQUE AZUL MARINO Y NIEBLA ==================== -->
+    <div id="enchanted-forest-backdrop" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+        
+        <!-- Halo lunar suave en la parte superior -->
+        <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[520px] h-[520px] sm:w-[760px] sm:h-[760px] rounded-full bg-ice/10 blur-3xl"></div>
+
+        <!-- CAPA 1 (LEJANA): Árboles altos difuminados en azul pálido neblinoso (#3b629b / #2b4c7e) -->
+        <svg class="parallax-forest absolute bottom-0 left-0 w-full h-[78vh] sm:h-[88vh] opacity-35" data-speed="0.04" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="farTreeGrad" x1="720" y1="50" x2="720" y2="900" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#5a82bd"/>
+                    <stop offset="65%" stop-color="#2b4c7e"/>
+                    <stop offset="100%" stop-color="#1a356e"/>
+                </linearGradient>
+            </defs>
+            <!-- Siluetas de pinos lejanos en el horizonte -->
+            <g fill="url(#farTreeGrad)">
+                <!-- Pino lejano izquierda 1 -->
+                <path d="M90 140 L55 270 H75 L40 410 H65 L25 580 H55 L15 770 H165 L125 580 H155 L115 410 H140 L105 270 H125 Z"/>
+                <!-- Pino lejano izquierda 2 -->
+                <path d="M230 90 L185 240 H210 L165 400 H195 L145 590 H180 L130 800 H330 L280 590 H315 L265 400 H295 L250 240 H275 Z"/>
+                <!-- Pino lejano centro-izq -->
+                <path d="M410 180 L375 310 H395 L360 450 H385 L345 620 H375 L335 810 H485 L445 620 H475 L435 450 H460 L425 310 H445 Z"/>
+                <!-- Pino lejano centro -->
+                <path d="M720 150 L680 290 H702 L662 440 H690 L648 610 H680 L638 810 H802 L760 610 H792 L750 440 H778 L738 290 H760 Z"/>
+                <!-- Pino lejano centro-der -->
+                <path d="M990 170 L955 300 H975 L940 440 H965 L925 610 H955 L915 810 H1065 L1025 610 H1055 L1015 440 H1040 L1005 300 H1025 Z"/>
+                <!-- Pino lejano derecha 1 -->
+                <path d="M1210 85 L1165 235 H1190 L1145 395 H1175 L1125 585 H1160 L1110 800 H1310 L1260 585 H1295 L1245 395 H1275 L1230 235 H1255 Z"/>
+                <!-- Pino lejano derecha 2 -->
+                <path d="M1360 155 L1325 285 H1345 L1310 425 H1335 L1295 595 H1325 L1285 790 H1435 L1395 595 H1425 L1385 425 H1410 L1375 285 H1395 Z"/>
+                <!-- Base de bosque lejano -->
+                <rect x="0" y="750" width="1440" height="150"/>
+            </g>
+        </svg>
+
+        <!-- CAPA DE NIEBLA 1 (Bruma alta entre horizonte y planos medios) -->
+        <div class="mist-layer-1 absolute inset-x-[-10%] bottom-0 h-[68vh]"></div>
+
+        <!-- CAPA 2 (MEDIA): Árboles altos estilizados en azul medio (#1d3a70 / #152b56) -->
+        <svg class="parallax-forest absolute bottom-0 left-0 w-full h-[84vh] sm:h-[94vh] opacity-65" data-speed="0.09" viewBox="0 0 1440 950" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="midTreeGrad" x1="720" y1="40" x2="720" y2="950" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2b4c7e"/>
+                    <stop offset="55%" stop-color="#152b56"/>
+                    <stop offset="100%" stop-color="#0c1b3b"/>
+                </linearGradient>
+            </defs>
+            <g fill="url(#midTreeGrad)">
+                <!-- Abeto alto izquierdo -->
+                <path d="M140 50 L95 210 H122 L72 390 H105 L50 590 H90 L35 830 H245 L190 590 H230 L175 390 H208 L158 210 H185 Z"/>
+                <!-- Tronco y ramas orgánicas izquierda-centro -->
+                <path d="M325 120 L292 260 H312 L275 420 H300 L260 600 H290 L250 840 H400 L360 600 H390 L350 420 H375 L338 260 H358 Z"/>
+                <!-- Árboles sutiles al centro (más bajos para dejar respirar el texto) -->
+                <path d="M540 360 L505 490 H525 L485 640 H515 L475 840 H605 L565 640 H595 L555 490 H575 Z" opacity="0.6"/>
+                <path d="M890 350 L855 480 H875 L835 630 H865 L825 840 H955 L915 630 H945 L905 480 H925 Z" opacity="0.6"/>
+                <!-- Tronco y ramas orgánicas derecha-centro -->
+                <path d="M1115 110 L1082 250 H1102 L1065 410 H1090 L1050 590 H1080 L1040 840 H1190 L1150 590 H1180 L1140 410 H1165 L1128 250 H1148 Z"/>
+                <!-- Abeto alto derecho -->
+                <path d="M1300 45 L1255 205 H1282 L1232 385 H1265 L1210 585 H1250 L1195 830 H1405 L1350 585 H1390 L1335 385 H1368 L1318 205 H1345 Z"/>
+                <!-- Colinas suaves del bosque -->
+                <path d="M0 800 Q360 760 720 810 T1440 790 V950 H0 Z"/>
+            </g>
+        </svg>
+
+        <!-- CAPA DE NIEBLA 2 (Neblina densa azul cobalto suave que envuelve los troncos medios) -->
+        <div class="mist-layer-2 absolute inset-x-[-10%] bottom-0 h-[55vh]"></div>
+
+        <!-- CAPA 3 (PRIMER PLANO LATERAL): Árboles altos oscuros en Azul Marino profundo (#0a1633 / #040917) enmarcando los bordes -->
+        <svg class="parallax-forest absolute bottom-0 left-0 w-full h-[92vh] sm:h-screen opacity-95" data-speed="0.16" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="nearTreeGrad" x1="720" y1="0" x2="720" y2="1000" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#10234d"/>
+                    <stop offset="45%" stop-color="#081229"/>
+                    <stop offset="100%" stop-color="#040917"/>
+                </linearGradient>
+            </defs>
+            <g fill="url(#nearTreeGrad)">
+                <!-- Gran árbol guardián extremo izquierdo -->
+                <path d="M35 -20 L-25 180 H10 L-50 400 H-5 L-70 650 H-15 L-85 950 H155 L85 650 H140 L75 400 H120 L60 180 H95 Z"/>
+                <!-- Segundo árbol alto izquierdo con ramas escalonadas -->
+                <path d="M195 140 L150 300 H175 L125 480 H155 L100 690 H140 L85 960 H305 L250 690 H290 L235 480 H265 L215 300 H240 Z"/>
+                <!-- Ramas colgantes superiores en las esquinas para atmósfera inmersiva -->
+                <path d="M0 0 H340 C260 45 190 35 130 75 C85 105 45 95 0 145 Z" opacity="0.85"/>
+                <path d="M1440 0 H1100 C1180 45 1250 35 1310 75 C1355 105 1395 95 1440 145 Z" opacity="0.85"/>
+
+                <!-- Segundo árbol alto derecho con ramas escalonadas -->
+                <path d="M1245 130 L1200 290 H1225 L1175 470 H1205 L1150 680 H1190 L1135 960 H1355 L1300 680 H1340 L1285 470 H1315 L1265 290 H1290 Z"/>
+                <!-- Gran árbol guardián extremo derecho -->
+                <path d="M1405 -20 L1345 180 H1380 L1320 400 H1365 L1300 650 H1355 L1285 950 H1525 L1455 650 H1510 L1445 400 H1490 L1430 180 H1465 Z"/>
+
+                <!-- Suelo del bosque en primer plano -->
+                <path d="M0 910 Q420 875 720 915 T1440 895 V1000 H0 Z"/>
+            </g>
+        </svg>
+
+        <!-- CAPA DE NIEBLA 3 (Bruma baja luminosa a ras de suelo) -->
+        <div class="mist-layer-3 absolute inset-x-[-10%] bottom-0 h-[36vh]"></div>
+    </div>
+
+    <!-- Canvas de Luciérnagas Mágicas (Polvo de Hadas Dorado y Azul Hielo) -->
+    <canvas id="fireflies-canvas"></canvas>
+
+    <!-- Audio de Fondo (Sustituir cancion.mp3 por el archivo deseado) -->
+    <audio id="bg-music" src="cancion.mp3" loop preload="auto"></audio>
+
+    <!-- Botón Flotante de Música -->
+    <div class="fixed bottom-5 right-5 z-50 flex items-center gap-3">
+        <div id="music-toast" class="hidden bg-navy-900/95 border border-gold-300/50 text-gold-100 text-xs px-3.5 py-2 rounded-full shadow-lg backdrop-blur-md transition-opacity duration-300">
+            <span id="music-toast-text">Toca para escuchar música</span>
+        </div>
+        <button id="music-toggle-btn" aria-label="Reproducir o pausar música" class="w-14 h-14 rounded-full btn-gold flex flex-col items-center justify-center relative group focus:outline-none">
+            <i id="music-icon" class="fas fa-play text-lg ml-0.5"></i>
+            <div id="eq-container" class="hidden items-end gap-0.5 h-4">
+                <span class="eq-bar h-2"></span>
+                <span class="eq-bar h-3"></span>
+                <span class="eq-bar h-2"></span>
+            </div>
+        </button>
+    </div>
+
+    <!-- Modal de Notificación / Mensaje Personalizado -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/85 backdrop-blur-sm">
+        <div class="glass-navy max-w-md w-full rounded-3xl p-7 text-center relative transform transition-all">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-gold-300/20 border border-gold-300 flex items-center justify-center text-gold-200 text-2xl">
+                <i id="modal-icon" class="fas fa-sparkles"></i>
+            </div>
+            <h3 id="modal-title" class="font-display text-xl text-gold-200 mb-2">¡Confirmación Lista!</h3>
+            <p id="modal-message" class="text-sm text-gold-100/90 leading-relaxed mb-6"></p>
+            <div id="modal-actions" class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button id="modal-close-btn" class="px-6 py-2.5 rounded-full border border-gold-300/50 text-gold-200 text-sm hover:bg-gold-300/10 transition">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pb-20">
+
+        <!-- ==================== SECCIÓN 1: PORTADA / HERO ==================== -->
+        <header class="min-h-screen flex flex-col items-center justify-center text-center py-12 relative">
+            
+            <!-- Ornamento Superior Botánico SVG -->
+            <div class="w-48 sm:w-64 mb-4 opacity-95 reveal active">
+                <svg viewBox="0 0 300 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                    <path d="M150 10C135 28 105 38 40 35C85 45 125 42 150 22C175 42 215 45 260 35C195 38 165 28 150 10Z" fill="url(#goldGrad1)"/>
+                    <circle cx="150" cy="8" r="3.5" fill="#fbf6e2"/>
+                    <circle cx="132" cy="18" r="2" fill="#e5c158"/>
+                    <circle cx="168" cy="18" r="2" fill="#e5c158"/>
+                    <path d="M90 36C75 28 65 20 55 15C62 24 72 32 90 36Z" fill="#e5c158" opacity="0.85"/>
+                    <path d="M210 36C225 28 235 20 245 15C238 24 228 32 210 36Z" fill="#e5c158" opacity="0.85"/>
+                    <defs>
+                        <linearGradient id="goldGrad1" x1="40" y1="10" x2="260" y2="45" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#b59021"/>
+                            <stop offset="0.5" stop-color="#f5df96"/>
+                            <stop offset="1" stop-color="#b59021"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <p class="font-display tracking-[0.25em] text-xs sm:text-sm uppercase text-gold-200 mb-3 reveal active">
+                Mis XV Años
+            </p>
+
+            <!-- Nombre de la Quinceañera -->
+            <h1 class="font-script text-6xl sm:text-8xl md:text-9xl text-gold-gradient leading-none py-2 px-2 reveal active">
+                Emma Sofía
+            </h1>
+            <h2 class="font-display text-lg sm:text-2xl tracking-[0.2em] text-gold-200 uppercase mt-1 mb-6 reveal active">
+                García Galindo
+            </h2>
+
+            <!-- Frase Poética Temática Bosque Encantado -->
+            <p class="font-serif italic text-lg sm:text-xl text-gold-100/95 max-w-lg mx-auto leading-relaxed mb-8 px-4 reveal active drop-shadow">
+                "Como en un bosque encantado bajo la luz de la luna y la niebla nocturna donde los sueños cobran vida, ha llegado el momento de celebrar la magia de mis quince años."
+            </p>
+
+            <!-- Fecha Destacada -->
+            <div class="glass-navy rounded-2xl px-8 py-5 mb-8 inline-block reveal active">
+                <div class="flex items-center justify-center gap-4 sm:gap-6 text-gold-200">
+                    <span class="font-display text-xs sm:text-sm tracking-widest uppercase border-y border-gold-300/40 py-1.5 px-3">
+                        Sábado
+                    </span>
+                    <div class="text-center">
+                        <span class="block font-display text-4xl sm:text-5xl font-bold text-gold-gradient">09</span>
+                        <span class="block font-sans text-xs tracking-[0.25em] uppercase text-gold-200 mt-0.5">Enero</span>
+                    </div>
+                    <span class="font-display text-xs sm:text-sm tracking-widest uppercase border-y border-gold-300/40 py-1.5 px-3">
+                        2027
+                    </span>
+                </div>
+            </div>
+
+            <!-- Indicador de Scroll -->
+            <a href="#cuenta-regresiva" class="mt-4 flex flex-col items-center text-gold-200/85 hover:text-gold-100 transition animate-bounce">
+                <span class="text-[11px] tracking-[0.2em] uppercase mb-1">Desliza</span>
+                <i class="fas fa-chevron-down text-sm"></i>
+            </a>
+        </header>
+
+        <!-- ==================== SECCIÓN 2: CUENTA REGRESIVA ==================== -->
+        <section id="cuenta-regresiva" class="py-12 reveal">
+            <div class="glass-navy rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-36 h-36 bg-ice/10 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-36 h-36 bg-gold-300/10 rounded-full blur-2xl"></div>
+
+                <p class="font-serif italic text-xl sm:text-2xl text-gold-200 mb-6">
+                    Faltan tan solo...
+                </p>
+
+                <!-- Reloj de Cuenta Regresiva -->
+                <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+                    <div class="bg-navy-950/80 border border-gold-300/30 rounded-2xl p-3 sm:p-4">
+                        <span id="cd-days" class="block font-display text-2xl sm:text-4xl font-bold text-gold-gradient">000</span>
+                        <span class="block text-[10px] sm:text-xs uppercase tracking-widest text-gold-200 mt-1">Días</span>
+                    </div>
+                    <div class="bg-navy-950/80 border border-gold-300/30 rounded-2xl p-3 sm:p-4">
+                        <span id="cd-hours" class="block font-display text-2xl sm:text-4xl font-bold text-gold-gradient">00</span>
+                        <span class="block text-[10px] sm:text-xs uppercase tracking-widest text-gold-200 mt-1">Horas</span>
+                    </div>
+                    <div class="bg-navy-950/80 border border-gold-300/30 rounded-2xl p-3 sm:p-4">
+                        <span id="cd-minutes" class="block font-display text-2xl sm:text-4xl font-bold text-gold-gradient">00</span>
+                        <span class="block text-[10px] sm:text-xs uppercase tracking-widest text-gold-200 mt-1">Min</span>
+                    </div>
+                    <div class="bg-navy-950/80 border border-gold-300/30 rounded-2xl p-3 sm:p-4">
+                        <span id="cd-seconds" class="block font-display text-2xl sm:text-4xl font-bold text-gold-gradient">00</span>
+                        <span class="block text-[10px] sm:text-xs uppercase tracking-widest text-gold-200 mt-1">Seg</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divisor Botánico -->
+        <div class="flex items-center justify-center my-6 opacity-80 reveal">
+            <div class="h-px bg-gradient-to-r from-transparent via-gold-300 to-transparent w-24 sm:w-36"></div>
+            <i class="fas fa-leaf text-gold-300 mx-4 text-sm transform -rotate-45"></i>
+            <div class="h-px bg-gradient-to-r from-transparent via-gold-300 to-transparent w-24 sm:w-36"></div>
+        </div>
+
+        <!-- ==================== SECCIÓN 3: PADRES Y PADRINO ==================== -->
+        <section class="py-10 reveal">
+            <div class="glass-navy rounded-3xl p-8 sm:p-12 text-center">
+                <p class="font-serif italic text-lg sm:text-xl text-gold-100/90 mb-8 max-w-md mx-auto">
+                    Con la bendición de Dios y el amor incondicional de quienes guían mis pasos:
+                </p>
+
+                <!-- Mis Padres -->
+                <div class="mb-8">
+                    <h3 class="font-display text-xs sm:text-sm tracking-[0.25em] uppercase text-gold-300 mb-3">
+                        Mis Padres
+                    </h3>
+                    <p class="font-serif text-2xl sm:text-3xl text-gold-100 font-semibold">
+                        Maritza Galindo Téllez
+                    </p>
+                    <p class="font-script text-3xl text-gold-300 my-1">&amp;</p>
+                    <p class="font-serif text-2xl sm:text-3xl text-gold-100 font-semibold">
+                        Javier García Vega
+                    </p>
+                </div>
+
+                <!-- Separador sutil -->
+                <div class="w-16 h-px bg-gold-300/30 mx-auto my-6"></div>
+
+                <!-- Mi Padrino -->
+                <div>
+                    <h3 class="font-display text-xs sm:text-sm tracking-[0.25em] uppercase text-gold-300 mb-3">
+                        Mi Padrino
+                    </h3>
+                    <p class="font-serif text-2xl sm:text-3xl text-gold-100 font-semibold">
+                        José Eduardo del Angel García
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divisor Botánico -->
+        <div class="flex items-center justify-center my-6 opacity-80 reveal">
+            <div class="h-px bg-gradient-to-r from-transparent via-gold-300 to-transparent w-24 sm:w-36"></div>
+            <i class="fas fa-spa text-gold-300 mx-4 text-sm"></i>
+            <div class="h-px bg-gradient-to-r from-transparent via-gold-300 to-transparent w-24 sm:w-36"></div>
+        </div>
+
+        <!-- ==================== SECCIÓN 4: DÓNDE Y CUÁNDO ==================== -->
+        <section class="py-10 reveal">
+            <h2 class="font-display text-2xl sm:text-3xl text-center text-gold-gradient tracking-wider mb-8">
+                Dónde &amp; Cuándo
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Tarjeta Ceremonia Religiosa -->
+                <div class="glass-navy rounded-3xl p-7 text-center flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-navy-950 border border-gold-300/50 flex items-center justify-center text-gold-200 text-2xl shadow-inner">
+                            <i class="fas fa-church"></i>
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl text-gold-200 tracking-wide mb-2">
+                            Ceremonia Religiosa
+                        </h3>
+                        <p class="font-serif text-xl font-semibold text-gold-100 mb-2">
+                            Iglesia Católica Jesús Redentor
+                        </p>
+                        <div class="inline-flex items-center gap-2 bg-gold-300/15 border border-gold-300/35 px-4 py-1.5 rounded-full text-gold-200 text-sm font-medium mb-4">
+                            <i class="far fa-clock text-gold-300"></i>
+                            <span>6:00 PM</span>
+                        </div>
+                        <p class="text-sm text-gold-100/85 leading-relaxed mb-6">
+                            Calle Santa s/n, Col. Agustín Lara,<br>CP 93270, Poza Rica, Ver.
+                        </p>
+                    </div>
+                    
+                    <a href="https://maps.app.goo.gl/xNqoAwB4WryTWh8R7" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-3 px-5 rounded-full font-medium text-sm flex items-center justify-center gap-2">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Ver Ubicación en Mapa</span>
+                    </a>
+                </div>
+
+                <!-- Tarjeta Recepción -->
+                <div class="glass-navy rounded-3xl p-7 text-center flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-navy-950 border border-gold-300/50 flex items-center justify-center text-gold-200 text-2xl shadow-inner">
+                            <i class="fas fa-glass-cheers"></i>
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl text-gold-200 tracking-wide mb-2">
+                            Recepción
+                        </h3>
+                        <p class="font-serif text-xl font-semibold text-gold-100 mb-2">
+                            Salón Samsara
+                        </p>
+                        <div class="inline-flex items-center gap-2 bg-gold-300/15 border border-gold-300/35 px-4 py-1.5 rounded-full text-gold-200 text-sm font-medium mb-4">
+                            <i class="fas fa-sparkles text-gold-300"></i>
+                            <span>Al término de la ceremonia</span>
+                        </div>
+                        <p class="text-sm text-gold-100/85 leading-relaxed mb-6">
+                            Av. Cuauhtémoc 115, Col. Tepeyac,<br>CP 93250, Poza Rica de Hidalgo, Ver.
+                        </p>
+                    </div>
+                    
+                    <a href="https://maps.app.goo.gl/4jvvt7g6G7krMG4v9" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-3 px-5 rounded-full font-medium text-sm flex items-center justify-center gap-2">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Ver Ubicación en Mapa</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 5: CÓDIGO DE VESTIMENTA Y REGALOS ==================== -->
+        <section class="py-8 reveal">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Código de Vestimenta -->
+                <div class="glass-navy rounded-3xl p-7 text-center flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-navy-950 border border-gold-300/50 flex items-center justify-center text-gold-200 text-xl">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3 class="font-display text-lg text-gold-200 tracking-wide mb-2">
+                            Código de Vestimenta
+                        </h3>
+                        <p class="font-serif text-xl text-gold-100 font-semibold mb-3">
+                            Libre
+                        </p>
+                        <p class="text-sm text-gold-100/85 leading-relaxed mb-5">
+                            Viste como te sientas más cómodo y elegante para disfrutar esta noche mágica.
+                        </p>
+                    </div>
+
+                    <!-- Aviso elegante de color reservado -->
+                    <div class="bg-navy-950/90 border border-gold-300/45 rounded-2xl p-4 flex items-center gap-3.5 text-left">
+                        <div class="w-10 h-10 rounded-full bg-[#0a1633] border-2 border-gold-200 flex-shrink-0 shadow-md flex items-center justify-center" title="Color Azul Marino Reservado">
+                            <i class="fas fa-crown text-gold-200 text-xs"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-gold-200">
+                                Nota Importante
+                            </p>
+                            <p class="text-xs text-gold-100/90 mt-0.5 leading-snug">
+                                El color <strong class="text-gold-200">Azul Marino</strong> (el tono de esta noche) queda reservado exclusivamente para la quinceañera.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sugerencia de Regalos -->
+                <div class="glass-navy rounded-3xl p-7 text-center flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-navy-950 border border-gold-300/50 flex items-center justify-center text-gold-200 text-xl">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <h3 class="font-display text-lg text-gold-200 tracking-wide mb-2">
+                            Sugerencia de Regalos
+                        </h3>
+                        <p class="font-serif italic text-lg text-gold-100/90 mb-5">
+                            "Tu presencia es mi mayor regalo, pero si deseas tener un detalle conmigo..."
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-navy-950/80 border border-gold-300/30 rounded-2xl p-4 flex flex-col items-center justify-center">
+                            <i class="fas fa-box-open text-gold-300 text-xl mb-2"></i>
+                            <span class="text-xs font-medium text-gold-100">Regalo Físico</span>
+                        </div>
+                        <div class="bg-navy-950/80 border border-gold-300/30 rounded-2xl p-4 flex flex-col items-center justify-center">
+                            <i class="fas fa-envelope-open-text text-gold-300 text-xl mb-2"></i>
+                            <span class="text-xs font-medium text-gold-100">Lluvia de Sobres</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 6: PASES Y CONFIRMACIÓN (RSVP) ==================== -->
+        <section id="confirmacion" class="py-10 reveal">
+            <div class="glass-navy rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+                
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-navy-950 border border-gold-300/50 flex items-center justify-center text-gold-200 text-2xl">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+
+                <h2 class="font-display text-2xl sm:text-3xl text-gold-gradient tracking-wider mb-3">
+                    Confirmación de Asistencia
+                </h2>
+
+                <!-- Aviso de Pases y Fecha Límite -->
+                <div class="max-w-lg mx-auto space-y-3 mb-8">
+                    <div class="bg-gold-300/15 border border-gold-300/35 rounded-2xl p-4">
+                        <p class="text-sm text-gold-100 font-medium">
+                            <i class="fas fa-star text-gold-300 mr-1.5"></i>
+                            Favor de respetar estrictamente el número de pases asignados.
+                        </p>
+                    </div>
+                    <p class="text-sm text-gold-100/85 leading-relaxed">
+                        Agradecemos confirmar tu asistencia a más tardar <strong class="text-gold-200">una semana antes del evento (02 de Enero de 2027)</strong>; de lo contrario, se entenderá que no podrán acompañarnos.
+                    </p>
+                </div>
+
+                <!-- Formulario Interactivo de Confirmación -->
+                <form id="rsvp-form" class="max-w-md mx-auto text-left space-y-4">
+                    <div>
+                        <label for="guest-name" class="block text-xs uppercase tracking-wider text-gold-200 mb-1.5 ml-1">
+                            Nombre Completo / Familia
+                        </label>
+                        <input type="text" id="guest-name" required placeholder="Ej. Familia Pérez López" 
+                            class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-300/30 text-gold-100 placeholder-gold-100/40 focus:outline-none focus:border-gold-300 transition text-sm">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="guest-passes" class="block text-xs uppercase tracking-wider text-gold-200 mb-1.5 ml-1">
+                                Pases a Confirmar
+                            </label>
+                            <select id="guest-passes" class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-300/30 text-gold-100 focus:outline-none focus:border-gold-300 transition text-sm">
+                                <option value="1 pase">1 Pase</option>
+                                <option value="2 pases" selected>2 Pases</option>
+                                <option value="3 pases">3 Pases</option>
+                                <option value="4 pases">4 Pases</option>
+                                <option value="5 pases">5 Pases</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="guest-status" class="block text-xs uppercase tracking-wider text-gold-200 mb-1.5 ml-1">
+                                Asistencia
+                            </label>
+                            <select id="guest-status" class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-300/30 text-gold-100 focus:outline-none focus:border-gold-300 transition text-sm">
+                                <option value="Asistiremos con gusto">Sí, asistiremos</option>
+                                <option value="Lamentablemente no podremos asistir">No podremos asistir</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="guest-message" class="block text-xs uppercase tracking-wider text-gold-200 mb-1.5 ml-1">
+                            Mensaje para Emma Sofía (Opcional)
+                        </label>
+                        <textarea id="guest-message" rows="2" placeholder="Escribe tus buenos deseos..." 
+                            class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-300/30 text-gold-100 placeholder-gold-100/40 focus:outline-none focus:border-gold-300 transition text-sm"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-gold w-full py-3.5 px-6 rounded-full font-semibold text-sm tracking-wide flex items-center justify-center gap-2 mt-2">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Confirmar Asistencia</span>
+                    </button>
+                </form>
+
+            </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 7: FOTOGRAFÍA FINAL DE LA QUINCEAÑERA ==================== -->
+        <section class="pt-8 pb-12 text-center reveal">
+            <p class="font-script text-4xl sm:text-5xl text-gold-gradient mb-6">
+                ¡Te espero!
+            </p>
+
+            <div class="max-w-sm mx-auto photo-frame">
+                <div class="relative rounded-2xl overflow-hidden bg-navy-950 aspect-[3/4]">
+                    <img 
+                        src="https://i.postimg.cc/NGkY0cPB/Whats-App-Image-2026-12-15-at-9-15-55-AM.jpg" 
+                        alt="Emma Sofía García Galindo - XV Años" 
+                        class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x800/0a1633/e5c158?text=Emma+Sof%C3%ADa+XV';"
+                    >
+                    <!-- Degradado sutil inferior en la foto -->
+                    <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy-950/95 via-navy-950/45 to-transparent flex flex-col justify-end p-5">
+                        <p class="font-script text-3xl text-gold-200 leading-none">Emma Sofía</p>
+                        <p class="font-display text-[11px] tracking-[0.25em] uppercase text-gold-300 mt-1">09 · Enero · 2027</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ornamento Inferior -->
+            <div class="mt-12 opacity-80">
+                <p class="font-serif italic text-base text-gold-200/85">
+                    Con cariño, Familia García Galindo
+                </p>
+                <div class="flex items-center justify-center mt-3 gap-2 text-gold-300 text-xs">
+                    <i class="fas fa-leaf transform -scale-x-100"></i>
+                    <i class="fas fa-crown"></i>
+                    <i class="fas fa-leaf"></i>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scripts de Interactividad -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* =====================================================================
+               1. CUENTA REGRESIVA HACIA EL 09 DE ENERO DE 2027 A LAS 18:00 HRS
+            ===================================================================== */
+            const targetDate = new Date('2027-01-09T18:00:00').getTime();
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                const daysEl = document.getElementById('cd-days');
+                const hoursEl = document.getElementById('cd-hours');
+                const minutesEl = document.getElementById('cd-minutes');
+                const secondsEl = document.getElementById('cd-seconds');
+
+                if (distance <= 0) {
+                    daysEl.textContent = '00';
+                    hoursEl.textContent = '00';
+                    minutesEl.textContent = '00';
+                    secondsEl.textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                daysEl.textContent = days < 10 ? '0' + days : days;
+                hoursEl.textContent = hours < 10 ? '0' + hours : hours;
+                minutesEl.textContent = minutes < 10 ? '0' + minutes : minutes;
+                secondsEl.textContent = seconds < 10 ? '0' + seconds : seconds;
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+
+            /* =====================================================================
+               2. REPRODUCTOR DE MÚSICA DE FONDO (cancion.mp3)
+            ===================================================================== */
+            const bgMusic = document.getElementById('bg-music');
+            const musicBtn = document.getElementById('music-toggle-btn');
+            const musicIcon = document.getElementById('music-icon');
+            const eqContainer = document.getElementById('eq-container');
+            const musicToast = document.getElementById('music-toast');
+            const musicToastText = document.getElementById('music-toast-text');
+            let isPlaying = false;
+
+            // Mostrar sugerencia inicial brevemente
+            setTimeout(() => {
+                musicToast.classList.remove('hidden');
+                setTimeout(() => {
+                    musicToast.classList.add('hidden');
+                }, 4500);
+            }, 1500);
+
+            function setPlayingUI(playing) {
+                isPlaying = playing;
+                if (playing) {
+                    musicIcon.classList.add('hidden');
+                    eqContainer.classList.remove('hidden');
+                    eqContainer.classList.add('flex', 'playing');
+                    musicBtn.classList.add('music-playing');
+                } else {
+                    musicIcon.classList.remove('hidden');
+                    eqContainer.classList.add('hidden');
+                    eqContainer.classList.remove('flex', 'playing');
+                    musicBtn.classList.remove('music-playing');
+                }
+            }
+
+            musicBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    bgMusic.pause();
+                    setPlayingUI(false);
+                } else {
+                    const playPromise = bgMusic.play();
+                    if (playPromise !== undefined) {
+                        playPromise.then(() => {
+                            setPlayingUI(true);
+                            musicToast.classList.add('hidden');
+                        }).catch((error) => {
+                            console.warn('Audio aún no disponible o bloqueado:', error);
+                            musicToastText.textContent = 'Agrega "cancion.mp3" en la carpeta para escuchar';
+                            musicToast.classList.remove('hidden');
+                            setTimeout(() => musicToast.classList.add('hidden'), 4000);
+                        });
+                    }
+                }
+            });
+
+
+            /* =====================================================================
+               3. SISTEMA DE MODAL PERSONALIZADO Y FORMULARIO RSVP
+            ===================================================================== */
+            const modal = document.getElementById('custom-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalMessage = document.getElementById('modal-message');
+            const modalActions = document.getElementById('modal-actions');
+            const rsvpForm = document.getElementById('rsvp-form');
+
+            function showModal(title, message, extraActionHtml = '') {
+                modalTitle.textContent = title;
+                modalMessage.innerHTML = message;
+                modalActions.innerHTML = extraActionHtml + `
+                    <button id="modal-close-btn" class="px-6 py-2.5 rounded-full border border-gold-300/50 text-gold-200 text-sm hover:bg-gold-300/10 transition">
+                        Cerrar
+                    </button>
+                `;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+                document.getElementById('modal-close-btn').addEventListener('click', () => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                });
+            }
+
+            rsvpForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('guest-name').value.trim();
+                const passes = document.getElementById('guest-passes').value;
+                const status = document.getElementById('guest-status').value;
+                const note = document.getElementById('guest-message').value.trim();
+
+                if (!name) return;
+
+                // Construir mensaje listo para compartir por WhatsApp si el invitado desea enviarlo
+                let waText = `¡Hola! Soy *${name}*.\nConfirmo respecto a los XV Años de *Emma Sofía García Galindo*:\n• *Estado:* ${status}\n• *Cantidad:* ${passes}`;
+                if (note) {
+                    waText += `\n• *Mensaje:* "${note}"`;
+                }
+                const waUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+
+                const whatsappBtnHtml = `
+                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-gold px-6 py-2.5 rounded-full text-sm font-semibold flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp text-base"></i>
+                        <span>Enviar por WhatsApp</span>
+                    </a>
+                `;
+
+                showModal(
+                    '¡Gracias por Responder!',
+                    `Hemos registrado la respuesta de <strong>${name}</strong> (${passes} - ${status}).<br><br>También puedes enviar tu confirmación directamente por WhatsApp a los anfitriones:`,
+                    whatsappBtnHtml
+                );
+
+                rsvpForm.reset();
+            });
+
+
+            /* =====================================================================
+               4. ANIMACIÓN SCROLL REVEAL & PARALAJE SUTIL DEL BOSQUE
+            ===================================================================== */
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            const forestLayers = document.querySelectorAll('.parallax-forest');
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                forestLayers.forEach(layer => {
+                    const speed = parseFloat(layer.getAttribute('data-speed')) || 0;
+                    layer.style.transform = `translateY(${scrollY * speed * 0.25}px)`;
+                });
+            }, { passive: true });
+
+
+            /* =====================================================================
+               5. CANVAS DE LUCIÉRNAGAS MÁGICAS (DORADO CHAMPAGNE Y DESTELLOS AZUL HIELO)
+            ===================================================================== */
+            const canvas = document.getElementById('fireflies-canvas');
+            const ctx = canvas.getContext('2d');
+            let fireflies = [];
+            const numFireflies = window.innerWidth < 640 ? 30 : 52;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Firefly {
+                constructor() {
+                    this.reset(true);
+                }
+
+                reset(initial = false) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = initial ? Math.random() * canvas.height : canvas.height + 10;
+                    this.radius = Math.random() * 2.2 + 0.8;
+                    this.speedX = (Math.random() - 0.5) * 0.45;
+                    this.speedY = -(Math.random() * 0.4 + 0.15);
+                    this.alpha = Math.random();
+                    this.alphaChange = (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1);
+                    // Mezcla mágica de luciérnagas doradas cálidas y destellos azul hielo lunar
+                    const palette = ['245, 223, 150', '229, 193, 88', '138, 180, 248'];
+                    this.color = palette[Math.floor(Math.random() * palette.length)];
+                }
+
+                update() {
+                    this.x += this.speedX + Math.sin(this.y * 0.01) * 0.2;
+                    this.y += this.speedY;
+                    this.alpha += this.alphaChange;
+
+                    if (this.alpha <= 0.1 || this.alpha >= 0.95) {
+                        this.alphaChange *= -1;
+                    }
+
+                    if (this.y < -15 || this.x < -15 || this.x > canvas.width + 15) {
+                        this.reset(false);
+                    }
+                }
+
+                draw() {
+                    ctx.save();
+                    ctx.beginPath();
+                    const gradient = ctx.createRadialGradient(
+                        this.x, this.y, 0,
+                        this.x, this.y, this.radius * 4
+                    );
+                    gradient.addColorStop(0, `rgba(${this.color}, ${this.alpha})`);
+                    gradient.addColorStop(0.4, `rgba(${this.color}, ${this.alpha * 0.4})`);
+                    gradient.addColorStop(1, `rgba(${this.color}, 0)`);
+
+                    ctx.fillStyle = gradient;
+                    ctx.arc(this.x, this.y, this.radius * 4, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            for (let i = 0; i < numFireflies; i++) {
+                fireflies.push(new Firefly());
+            }
+
+            function animateFireflies() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                fireflies.forEach(f => {
+                    f.update();
+                    f.draw();
+                });
+                requestAnimationFrame(animateFireflies);
+            }
+
+            animateFireflies();
+        });
+    </script>
+</body>
+</html>
